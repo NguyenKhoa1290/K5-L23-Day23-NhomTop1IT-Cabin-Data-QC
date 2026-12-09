@@ -2,7 +2,7 @@
 
 - **Nhóm:** NhomTop1IT
 - **Người thực hiện chính:** Thành viên C (`2A202603137` — Lê Đức Lượng)
-- **Người kiểm chéo:** Thành viên B (`<MSSV_B>` — `<Họ tên B>`)
+- **Người kiểm chéo:** Thành viên B (`2A202603161` — Phạm Văn Hùng)
 - **Quy tắc chọn thử nghiệm:** `todo5_bai3_cau_truc` — Kiểm tra cấu trúc Bài 3 (Facial Landmark 50): trùng `point_id`, thiếu skeleton, `occ_va_out`, và đảo trái/phải theo ảnh.
 
 > *Cam kết quy định: Chỉ cung cấp schema tên cột, đoạn code và dòng tọa độ đã giả danh hóa; tuyệt đối không dán ảnh mặt, video hoặc dữ liệu ngoài bộ lab vào trợ lý AI.*

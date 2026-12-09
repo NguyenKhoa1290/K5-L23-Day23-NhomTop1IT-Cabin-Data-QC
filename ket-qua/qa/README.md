@@ -33,6 +33,8 @@ Lệnh snapshot chỉ tái tạo report, log chấm và snapshot_summary. Các b
 | issue_report_check.csv | 47/47 dòng khớp report và có đường dẫn bằng chứng hợp lệ |
 | hoso_crosscheck.csv | Giá trị nguồn đối chiếu 13 issue A |
 | hoso_outside_sample.csv | 10 dòng ngoài cờ, kết quả đối chiếu nhất quán CSV |
+| dms_outside_scope_check.csv | Phạm vi ứng viên không bị cờ DMS sau gộp A–D; chờ B đối chiếu mẫu đã xem |
+| feedback_D.md | Feedback kiểm chéo C → D và hai trường hợp E tái hiện, chờ D xử lý |
 | oms_outside_review.csv | 10 mẫu ảnh ngoài cờ, chờ người xem điền kết quả |
 | ngoai_co/ | 10 ảnh có nhãn dựng bằng src/xem.py để người kiểm mở |
 | validation_summary.json | Độ phủ OMS cao, số ảnh, kiểm kích thước và hình học bbox |
@@ -43,5 +45,7 @@ COCO bbox là XYWH pixel, đổi XYXY qua x+w, y+h; 40 ảnh 1280×800 và 264 b
 
 - Không có đáp án CAB-B01; không tính recall CAB-B01 từ danh sách issue.
 - Cờ cùng nguyên nhân và mẫu chọn có chủ đích không phải lỗi độc lập hoặc mẫu ngẫu nhiên đại diện.
-- OMS ngoài cờ đang chờ kiểm tay, DMS ngoài cờ chờ B. Không gộp mẫu chưa xem vào mẫu số tỷ lệ lỗi lọt.
+- OMS ngoài cờ đang chờ kiểm tay. B đã báo kết quả DMS trong báo cáo cá nhân, nhưng cần chốt lại khoảng ngoài cờ sau khi thêm quy tắc C. Không dùng 0/720 frame như tỷ lệ ngoài cờ chung, và không tính 400 frame ứng viên E lọc là đã kiểm tay.
+- CSV chính thức của C đã được nhận và lưu nguyên bản tại `local/issue_rows_C_gui_E.csv` (Git bỏ qua). Hash SHA-256 nằm trong `sources.json`; nội dung xác nhận được lưu trong issue list và C-001–C-007 được ánh xạ thành I-026–I-032.
+- C đã hoàn tất kiểm chéo D và báo các vấn đề chưa được sửa tại commit D hiện tại. Nhãn nguồn 46 lỗi thật/1 hợp lệ chưa phải kết quả xác nhận cuối sau feedback này.
 - Sau khi A tích hợp, chạy checker chuẩn để sinh `ket-qua/report_CAB-B01.csv`, so với bản tạm và kiểm lại 100% OMS cao. Cập nhật lại Ô 4 và tất cả số liệu còn thay đổi.

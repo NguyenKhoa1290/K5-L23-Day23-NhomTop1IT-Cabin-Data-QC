@@ -31,5 +31,15 @@
   ],
   "bbox_format": "COCO XYWH pixels -> XYXY pixels via (x,y,x+w,y+h)",
   "bbox_annotation_count": 264,
-  "bbox_geometry_issues": []
+  "bbox_geometry_issues": [],
+  "decision_status": "source_labels_pending_D_resolution_of_C_feedback",
+  "oms_pending_recheck_ids": [
+    "I-039",
+    "I-040",
+    "I-046",
+    "I-047"
+  ],
+  "source_C_official_rows": 7,
+  "dms_outside_report_received": true,
+  "dms_outside_scope_status": "pending_reconciliation_against_combined_flags"
 }
