@@ -27,4 +27,4 @@ Lô luyện bắt buộc P=92,86%, R=100%; 8 tests PASS. Báo cáo chấm tại 
 
 ## Bàn giao
 
-D kiểm chéo Ô 4 với report; A tích hợp nhánh E và xác nhận bản nộp cuối. Các số liệu lịch sử 47 issue, 15 OMS cao, 24 OMS và report thiếu D 51 cờ không còn dùng. Đầu vào lab được giữ nguyên; hành động sửa trong issue list là đề xuất khắc phục, không phải nhãn đầu vào đã sửa.
+D đã kiểm chéo Ô 4 với report và xác nhận hoàn tất qua thông báo của Bùi Văn Thắng. A tiếp nhận nhánh E để tích hợp và nộp hồ sơ. Các số liệu lịch sử 47 issue, 15 OMS cao, 24 OMS và report thiếu D 51 cờ không còn dùng. Đầu vào lab được giữ nguyên; hành động sửa trong issue list là đề xuất khắc phục, không phải nhãn đầu vào đã sửa.

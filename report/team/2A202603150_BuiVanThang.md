@@ -13,7 +13,7 @@
 3. Kiểm chéo hồ sơ A bằng bảng nguồn: 13 issue và 10 dòng ngoài cờ. Các kiểm tra gồm phiếu C021 đã rút, C026 thiếu mục rut_lai, C045 tick hộ, rò rỉ P002 và ma trận phủ. Chưa thấy mâu thuẫn trong phạm vi CSV đối chiếu; không nhận là đã xác minh phiếu giấy/nội dung video.
 4. Đã kiểm đủ **10 ảnh OMS ngoài cờ**, không phát hiện lỗi: 1, 4, 7, 13, 14, 22, 24, 32, 35, 40. Kết quả do tôi xác nhận trong chat, đã ghi tại `ket-qua/qa/oms_outside_review.csv`; trợ lý không được ghi là người thay tôi kiểm ảnh. Cả 10 ảnh vẫn ngoài cờ sau tích hợp D.
 5. Đồng bộ bản tích hợp A–D trên nhánh E và chạy checker thật: **71 cờ, 29 hồ sơ, 19 DMS, 23 OMS, 14 OMS cao**; **46/46 issue khớp**, **14/14 OMS cao có issue**. Bằng chứng trong `ket-qua/report_CAB-B01.csv`, `ket-qua/qa/current_summary.json`, `current_issue_report_check.csv`.
-6. Lô luyện sau tích hợp đạt precision bắt buộc **92,86%**, recall **100%**, grader 40/40 điểm script; 8/8 tests sẵn có PASS. Viết Ô 4 theo số liệu thật; đề xuất Hold chờ nhóm trưởng chốt quyết định.
+6. Lô luyện sau tích hợp đạt precision bắt buộc **92,86%**, recall **100%**, grader 40/40 điểm script; 8/8 tests sẵn có PASS. Viết Ô 4 theo số liệu thật; đề xuất Hold theo các issue có bằng chứng. D đã kiểm chéo số liệu Ô 4 và xác nhận hoàn tất theo thông báo của Bùi Văn Thắng; ghi nhận tại `ket-qua/qa/cross_review_D.json`.
 
 ## Điều rút ra
 
@@ -23,4 +23,4 @@
 
 ## Bàn giao cuối
 
-Chờ D kiểm chéo Ô 4 và A tích hợp/duyệt bản nộp. Nếu checker thay đổi phải chạy lại số liệu. Ô 5 là phần tôi tự đánh giá và nộp riêng trên LMS; không công khai hoặc tự điền điểm thay người học.
+Phần việc E và báo cáo đã hoàn thành, D đã xác nhận kiểm chéo xong. Bàn giao nhóm trưởng tích hợp nhánh E vào main và nộp bài. Nếu checker thay đổi khi tích hợp phải chạy lại số liệu. Ô 5 là phần tôi tự đánh giá và nộp riêng trên LMS; không công khai hoặc tự điền điểm thay người học.

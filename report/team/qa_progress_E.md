@@ -11,13 +11,11 @@
 - Lô luyện bắt buộc: precision **92,86%**, recall **100%**, grader 40/40 điểm script; 8/8 tests sẵn có PASS trên code tích hợp. Không coi là điểm chấm CAB-B01.
 - Ô 4 và báo cáo cá nhân E đã cập nhật theo report thật; bản prompt AI của C có đủ người kiểm chéo.
 
-## Còn lại để bàn giao cuối
+## Kiểm chéo và bàn giao
 
-| Người | Việc còn lại |
-| --- | --- |
-| D — Trịnh Xuân Toàn | Kiểm chéo **Ô 4 của E** với report chính thức: từng số 71/29/19/23/14, 46 issue, 10 ảnh đã kiểm; gửi kết quả kiểm chéo. Không yêu cầu người dùng xem lại 10 ảnh đã xác nhận. |
-| A — Nguyễn Đăng Khoa | Review/tích hợp PR E (đã bao gồm bản sửa D) vào main; chạy lại report/tests ở commit cuối và xác nhận quyết định lô. |
-| E — Bùi Văn Thắng | Nếu code thay đổi khi merge, đối chiếu lại report/issue/mẫu; tự hoàn thành Ô 5 và tự nộp URL fork trên LMS. |
+D đã kiểm chéo Ô 4 với report, xác nhận hoàn tất theo thông báo của Bùi Văn Thắng. Bằng chứng ghi nhận tại `ket-qua/qa/cross_review_D.json`; không còn đầu việc QC hoặc báo cáo nào của E chờ D. Báo cáo cá nhân của cả 5 thành viên đã có mục số liệu bàn giao chung, phân biệt số liệu riêng nhánh trước đó với số liệu tích hợp.
+
+Nhóm trưởng tiếp nhận PR E để tích hợp vào main và nộp hồ sơ. Nếu có thay đổi checker phải chạy lại report và đối chiếu. Mỗi thành viên tự hoàn thành Ô 5 và nộp URL fork trên LMS.
 
 B/C đã cung cấp đầu vào. Mẫu DMS theo báo cáo B được ghi định tính; không dùng 0/720 frame làm tỷ lệ ngoài cờ chung. Phạm vi ứng viên đã loại cờ không bị tính là mẫu người đã xem.
 

@@ -1,5 +1,5 @@
 {
-  "status": "integrated_on_E_pending_D_cross_review_and_main_merge",
+  "status": "qa_complete_D_cross_review_confirmed_ready_for_handoff",
   "checker_sha256": "a20b378a6e01aa25899f65c44e517872f99477ee16e2fce0f8e44a5398eb35e7",
   "D_commit": "7ff2b56c0c687492be8e9830055aba0452fae8ac",
   "report_path": "ket-qua/report_CAB-B01.csv",
@@ -34,5 +34,10 @@
   "reviewer": "Bùi Văn Thắng (2A202603150)",
   "required_unimplemented_functions": [],
   "decision_status": "source_confirmations_updated_by_D_7ff2b56",
-  "remaining": "D kiểm chéo Ô 4 và A tích hợp PR E, duyệt quyết định lô; Ô 5 nộp riêng."
+  "remaining": "Nhóm trưởng tích hợp/bàn giao hồ sơ; mỗi người tự nộp Ô 5 và URL fork trên LMS.",
+  "D_cross_review": {
+    "status": "confirmed",
+    "source": "user_report",
+    "record": "ket-qua/qa/cross_review_D.json"
+  }
 }
