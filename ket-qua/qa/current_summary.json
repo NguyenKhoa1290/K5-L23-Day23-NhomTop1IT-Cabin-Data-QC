@@ -1,0 +1,44 @@
+{
+  "status": "blocked_missing_D_implementation",
+  "checker_commit": "2c9bc664562f0a33fa5cc12e96e8b77f830b41e8",
+  "main_commit": "0a6a38f9e5d38ca67727252500fd5c2ae3f2dd12",
+  "report_path": "ket-qua/report_CAB-B01.csv",
+  "flags": 51,
+  "by_part": {
+    "hoso": 29,
+    "dms": 19,
+    "oms": 3
+  },
+  "by_part_level": {
+    "hoso|cao": 26,
+    "dms|cao": 13,
+    "oms|cao": 3,
+    "hoso|tb": 3,
+    "dms|tb": 5,
+    "dms|thap": 1
+  },
+  "issue_rows": 47,
+  "issue_rows_matching_current_report": 35,
+  "unmatched_issue_ids": [
+    "I-036",
+    "I-037",
+    "I-038",
+    "I-039",
+    "I-040",
+    "I-041",
+    "I-042",
+    "I-043",
+    "I-044",
+    "I-045",
+    "I-046",
+    "I-047"
+  ],
+  "oms_outside_reviewed": 10,
+  "oms_outside_errors_reported": 0,
+  "reviewer": "Bùi Văn Thắng (2A202603150)",
+  "team_approval_provenance": "User reports A/B/C/D agreed; not represented as formal GitHub reviews.",
+  "required_unimplemented_functions": [
+    "todo6_bai2_mat_na",
+    "todo7_bai4_pose"
+  ]
+}

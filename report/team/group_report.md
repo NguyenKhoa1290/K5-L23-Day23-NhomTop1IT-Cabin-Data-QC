@@ -9,7 +9,9 @@
 - Nguồn tạm: `ket-qua/qa/report_CAB-B01_preview.csv`, chạy từng phần được giao từ các commit ghi trong `ket-qua/qa/sources.json`. Đây là tổng đầu ra các nhánh, chưa kiểm chứng tích hợp trong một checker chung.
 - Nguồn cuối cần thay thế: `ket-qua/report_CAB-B01.csv`, sinh lại từ commit đã tích hợp và kiểm thử của nhóm trưởng. Chưa có tệp cuối này trên nhánh E.
 
-## 1. Máy quét gì
+> **Cập nhật sau xác nhận kiểm ảnh:** Người dùng Bùi Văn Thắng đã kiểm đủ 10 ảnh OMS ngoài cờ và báo không có lỗi (0/10); đã ghi tên người xác nhận trong bảng. Người dùng thông báo A/B/C/D đã đồng ý. Tuy nhiên bản tích hợp kiểm chứng tại `2c9bc66` còn TODO-6/7 = pass, nên hồ sơ chưa thể chốt nộp. Report thực tế `ket-qua/report_CAB-B01.csv` có 51 cờ (29 hồ sơ, 19 DMS, 3 OMS); lô luyện P=100%, R=84,6%, 35/47 issue khớp. Các số liệu 72 cờ và P=92,86% bên dưới là **lịch sử snapshot**, không phải số liệu checker tích hợp cuối. Xem `ket-qua/qa/finalization_status.md`.
+
+## 1. Lịch sử snapshot trước tích hợp (chưa dùng để nộp)
 
 | Phần | Số mục đầu vào | Tổng cờ tạm | Cao | Trung bình | Thấp |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -97,7 +99,7 @@ Các phần được gọi: hồ sơ cơ bản đã chỉnh + TODO-1/2 + danh t�
 ### 2.2. Mẫu ngoài cờ
 
 - **Đã đối chiếu bảng:** 10 dòng hồ sơ (8 `real`, 2 `synth`), loại các đối tượng/person/phiếu và ô ma trận bị cờ trong snapshot. Chọn seed 23 và bổ sung đối chứng `cab_2019.mp4` có ghi chú GPS tắt. Kết quả: 0/10 dòng có mâu thuẫn trong các trường phiếu/chia tập đã đối chiếu. Danh sách, khóa và giá trị nguồn: `ket-qua/qa/hoso_outside_sample.csv`.
-- **OMS chưa kiểm tay:** chuẩn bị 10 ảnh không có bất kỳ cờ OMS trong snapshot, seed 23: **1, 4, 7, 13, 14, 22, 24, 32, 35, 40**. Ảnh có nhãn tại `ket-qua/qa/ngoai_co/`; bảng để người xem điền: `ket-qua/qa/oms_outside_review.csv`.
+- **OMS đã kiểm tay theo xác nhận của Bùi Văn Thắng:** 10 ảnh không có bất kỳ cờ OMS trong snapshot, seed 23: **1, 4, 7, 13, 14, 22, 24, 32, 35, 40**. Ảnh có nhãn tại `ket-qua/qa/ngoai_co/`; bảng đã điền kết quả không phát hiện lỗi: `ket-qua/qa/oms_outside_review.csv`.
 - **DMS ngoài cờ:** B đã báo kết quả trong `report/team/2A202603161_PhamVanHung.md` tại commit `db74159`: đã xem `cab_1006` và phần ngoài sự kiện của `cab_1002`, không thấy lỗi lọt. Đây là phạm vi ngoài cờ của phần B; sau khi thêm C, `cab_1006` có cờ Bài 3 và `cab_1002` có thêm cờ 30–60. Chưa dùng tỷ lệ 0/720 frame B ghi như tỷ lệ ngoài cờ toàn nhóm. E đã lập `ket-qua/qa/dms_outside_scope_check.csv`: các khoảng không có cờ DMS nào trong snapshot là `cab_1006`: 0–19, 81–121, 189–219, 231–359; `cab_1002`: 0–29, 61–119, 270–359. Tổng 400 frame chỉ là phạm vi ứng viên sau loại cờ, chưa coi B đã xác nhận toàn bộ. Cần B chốt khoảng thực sự đã xem và bằng chứng phù hợp.
 - Chưa tính tỷ lệ lỗi lọt chung. 0/10 hồ sơ chỉ mô tả phần nhất quán CSV đã kiểm; không chứng minh nội dung ảnh/video/phiếu giấy đúng.
 - Sau merge phải kiểm lại mọi mẫu có còn ngoài cờ hay không, rồi bổ sung số mục thực sự đã xem và kết quả vào đây.
@@ -125,5 +127,5 @@ Việc cần hoàn tất trước khi cân nhắc Release:
 
 - A phối hợp bên thu thập xử lý phiếu, định danh, chia tập và kế hoạch bổ sung độ phủ I-013; B/C/D xử lý nhãn theo issue. Trong bài nộp giữ nguyên dữ liệu lab, ghi hành động khắc phục thay vì sửa dữ liệu gốc.
 - A tích hợp code, chạy tests và report chính thức; E đối chiếu lại mọi số liệu và coverage.
-- Hoàn tất 10 ảnh OMS ngoài cờ; B chốt lại phạm vi mẫu DMS đã báo theo cờ chung A–D; D xử lý feedback kiểm chéo. Ghi rủi ro còn lại và tiêu chí chấp nhận.
+- Đã hoàn tất 10 ảnh OMS ngoài cờ, không phát hiện lỗi; B chốt lại phạm vi mẫu DMS đã báo theo cờ chung A–D; D xử lý feedback kiểm chéo. Ghi rủi ro còn lại và tiêu chí chấp nhận.
 - Nhóm trưởng duyệt Ô 4, D kiểm chéo phần E; không ghi đã duyệt trước khi có xác nhận.

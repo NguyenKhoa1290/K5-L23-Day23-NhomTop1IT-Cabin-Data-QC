@@ -25,7 +25,11 @@
 
 ## Phần còn lại trước khi nộp
 
-- Mở và ghi kết quả 10 ảnh OMS ngoài cờ; B chốt phạm vi/bằng chứng cho kết quả DMS ngoài cờ đã báo. Sau feedback D được sửa, cập nhật lại kết luận OMS và precision mẫu.
+- Đã kiểm đủ 10 ảnh OMS ngoài cờ, không có lỗi (người dùng xác nhận ngày 2026-12-09); B chốt phạm vi/bằng chứng cho kết quả DMS ngoài cờ đã báo. Sau feedback D được sửa, cập nhật lại kết luận OMS và precision mẫu.
 - Sau A merge, chạy report/tests cuối và đối chiếu lại issue, mẫu ngoài cờ, Ô 4.
 - Nhận kiểm chéo của D và quyết định lô cuối của A/nhóm.
 - Tự điền Ô 5 `local/tu_cham_2A202603150.csv`, nộp riêng LMS và nộp URL fork. Chưa tự chấm điểm hay xác nhận đã nộp.
+
+## Cập nhật hoàn thiện
+
+Đã ghi kết quả 10/10 ảnh OMS ngoài cờ không phát hiện lỗi và thông báo đồng ý của A/B/C/D do người dùng cung cấp. Đã chạy checker thật tại 2c9bc66: 51 cờ, lô luyện P=100%, R=84,6%, 8 tests PASS. Hai hàm TODO-6/7 vẫn pass nên còn chờ đưa code D vào bản tích hợp; xem ket-qua/qa/finalization_status.md. Không coi snapshot cũ là kết quả cuối.

@@ -1,5 +1,7 @@
 # Tiến độ QA của E — cập nhật 2026-12-09
 
+**Cập nhật mới nhất:** đã kiểm 10/10 ảnh OMS ngoài cờ, không phát hiện lỗi theo xác nhận của Bùi Văn Thắng. A/B/C/D đồng ý theo thông báo người dùng. B/C đã merge; bản tích hợp hiện vẫn thiếu code D (TODO-6/7 = pass). Chạy thật có 51 cờ, P=100%, R=84,6%; còn chờ A/D tích hợp để chốt số liệu. Xem `ket-qua/qa/finalization_status.md`. Các mục chờ kiểm ảnh và PR B/C bên dưới là lịch sử trước cập nhật này.
+
 ## Đã cập nhật sau lần nhận CSV C
 
 - Tiếp nhận `issue_rows_C_gui_E.csv` chính thức gồm C-001–C-007; thay diễn giải E tự tổng hợp bằng điều khoản, hướng sửa và kết luận C gửi. Giữ mã chung I-026–I-032; danh sách vẫn 47 dòng, 36 ảnh. Mã B I-014–I-025 và D I-033–I-047 không đổi.
