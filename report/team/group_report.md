@@ -1,7 +1,7 @@
 # Hồ sơ gói dữ liệu cabin GĐ2 — Ô 4: QC tự động (lô CAB-B01)
 
 - **Nhóm:** NhomTop1IT (K5 · L23)
-- **Người lập:** `<Họ tên E>` (tổng hợp), `<Họ tên A>` (Nhóm trưởng duyệt)
+- **Người lập:** `<Họ tên E>` (tổng hợp), Nguyễn Đăng Khoa · `2A202603168` (Nhóm trưởng duyệt)
 - **Ngày lập:** `<YYYY-MM-DD>`
 - **Guideline đối chiếu:** Day21-DMS Gán nhãn và kiểm tra · Day22-OMS và kiểm tra · Day23-Hồ sơ & QC tự động
 - **Report nguồn:** `ket-qua/report_CAB-B01.csv` (chạy từ commit cuối của `src/kiem_cabin.py`)

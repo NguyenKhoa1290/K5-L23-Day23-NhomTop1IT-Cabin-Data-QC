@@ -3,7 +3,7 @@
 - **Nhóm:** NhomTop1IT
 - **Lớp / Level:** K5 · L23
 - **Fork public của nhóm:** https://github.com/NguyenKhoa1290/K5-L23-Day23-NhomTop1IT-Cabin-Data-QC
-- **Nhóm trưởng:** Thành viên **A**
+- **Nhóm trưởng:** Thành viên **A** — Nguyễn Đăng Khoa (`2A202603168`)
 
 Tài liệu này quy định rõ phần việc, mã quy tắc, cách kiểm tra và tệp nộp của từng thành viên từ **A đến E** để cả nhóm làm song song, ít xung đột Git và đạt tối đa điểm theo [RUBRIC.md](RUBRIC.md).
 
@@ -42,7 +42,7 @@ Tài liệu này quy định rõ phần việc, mã quy tắc, cách kiểm tra 
 
 ## 2. Công việc cụ thể của từng thành viên
 
-### Thành viên A — Nhóm trưởng · Hồ sơ & Tích hợp Git
+### Thành viên A — Nguyễn Đăng Khoa (`2A202603168`) · Nhóm trưởng · Hồ sơ & Tích hợp Git
 - **Người kiểm chéo phần việc của A:** Thành viên **E**
 - **A kiểm chéo phần việc của:** Thành viên **B**
 
@@ -174,7 +174,7 @@ Tài liệu này quy định rõ phần việc, mã quy tắc, cách kiểm tra 
 Mỗi thành viên tự hoàn thành 3 đầu mục sau trước hạn nộp:
 
 1. **Báo cáo cá nhân trên GitHub (`report/team/<MSSV>_<HoTen>.md`):**
-   - Mở file khuôn tương ứng đã tạo sẵn trong `report/team/` (`MSSV_A_HoTen.md` → `MSSV_E_HoTen.md`), điền đầy đủ thông tin, phần việc + bằng chứng cụ thể và điều rút ra.
+   - Mở file khuôn tương ứng đã tạo sẵn trong `report/team/` (`MSSV_B_HoTen.md` → `MSSV_E_HoTen.md`; riêng Thành viên A đã tạo sẵn `2A202603168_NguyenDangKhoa.md`), điền đầy đủ thông tin, phần việc + bằng chứng cụ thể và điều rút ra.
    - Đổi tên file thành đúng định dạng `<MSSV>_<HoTen>.md` (không dấu, dùng gạch dưới, ví dụ `23001234_NguyenVanA.md`), commit và push lên fork.
 2. **Tự chấm Ô 5 nộp RIÊNG trên LMS (5 điểm):**
    - Sao chép [mau/tu_cham.csv](mau/tu_cham.csv) thành `local/tu_cham_<MSSV>.csv`.
