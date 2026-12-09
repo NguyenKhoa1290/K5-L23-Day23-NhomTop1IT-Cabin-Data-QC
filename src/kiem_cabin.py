@@ -341,7 +341,51 @@ def todo5_bai3_cau_truc(L):
       longmaytrai (0–4) nhỏ hơn longmayphai (5–9).
     Gộp các frame liền nhau bằng gop_frame() để báo theo đoạn.
     """
-    pass
+    for clip, rows in L["frames"].items():
+        loi = defaultdict(list)
+        chi_tiet_loi = defaultdict(set)
+        for r in rows:
+            fr = int(r["frame"])
+            pts = L["diem"].get((clip, fr), [])
+            # 1. Trùng Point ID trong cùng group
+            dem_theo_nhom = defaultdict(Counter)
+            for p in pts:
+                dem_theo_nhom[p.get("group", "")][p["point_id"]] += 1
+            trung_ids = sorted({pid for c in dem_theo_nhom.values() for pid, n in c.items() if n > 1}, key=int)
+            if trung_ids:
+                loi["trung_point_id"].append(fr)
+                chi_tiet_loi["trung_point_id"].update(trung_ids)
+            # 2. Thiếu hẳn skeleton (mọi điểm của skeleton không có dòng nào)
+            co_sk = {p["skeleton"] for p in pts}
+            thieu_sk = [sk for sk in SKELETON if sk not in co_sk]
+            if thieu_sk:
+                loi["thieu_skeleton"].append(fr)
+                chi_tiet_loi["thieu_skeleton"].update(thieu_sk)
+            # 3. Điểm vừa occluded=1 vừa outside=1
+            occ_out_ids = sorted({p["point_id"] for p in pts if p["occluded"] == "1" and p["outside"] == "1"}, key=int)
+            if occ_out_ids:
+                loi["occ_va_out"].append(fr)
+                chi_tiet_loi["occ_va_out"].update(occ_out_ids)
+            # 4. Đảo trái/phải THEO ẢNH (mattrai < matphai, longmaytrai < longmayphai)
+            d = diem_dung_duoc(L, clip, fr)
+            cap_dao = []
+            for trai, phai in (("mattrai", "matphai"), ("longmaytrai", "longmayphai")):
+                xs_l = [d[i][0] for i in SKELETON[trai] if i in d]
+                xs_r = [d[i][0] for i in SKELETON[phai] if i in d]
+                if xs_l and xs_r and (sum(xs_l) / len(xs_l)) >= (sum(xs_r) / len(xs_r)):
+                    cap_dao.append(f"{trai}>={phai}")
+            if cap_dao:
+                loi["dao_trai_phai"].append(fr)
+                chi_tiet_loi["dao_trai_phai"].update(cap_dao)
+        mo_ta = {
+            "trung_point_id": lambda: "lặp point_id: " + ",".join(sorted(chi_tiet_loi["trung_point_id"], key=int)),
+            "thieu_skeleton": lambda: "thiếu skeleton: " + ",".join(sorted(chi_tiet_loi["thieu_skeleton"])),
+            "occ_va_out": lambda: "điểm vừa occluded vừa outside: " + ",".join(sorted(chi_tiet_loi["occ_va_out"], key=int)),
+            "dao_trai_phai": lambda: "đảo trái/phải theo ảnh: " + ",".join(sorted(chi_tiet_loi["dao_trai_phai"])),
+        }
+        for quy_tac, fs in loi.items():
+            for s, e in gop_frame(fs):
+                flag("dms", clip, f"{s}-{e}", quy_tac, "cao", "Bài 3", mo_ta[quy_tac]())
 
 def todo6_bai2_mat_na(L):
     """TODO-6 (Bài 2, mặt nạ dây an toàn; category 'seatbelt', attributes part/seat).
@@ -486,7 +530,92 @@ def tuychon_oms_nang_cao(L):
 def tuychon_bai3_vi_tri(L):
     """(+) điểm ngoài hộp mặt; skeleton nhảy > 10% bề rộng mặt giữa hai frame;
     thứ tự dọc mắt < mũi < miệng (mức thấp: mặt ngửa với camera táp-lô là hợp lệ)."""
-    pass
+    for clip, rows in L["frames"].items():
+        ngoai_hop, nhay, thu_tu = [], [], []
+        ngoai_ids = set()
+        nhay_sk = set()
+        thu_tu_ly_do = set()
+        # Lưu trạng thái frame trước để phát hiện nhảy đột ngột (và tránh báo thêm frame hồi về bình thường)
+        prev_fr = None
+        prev_in_box = None
+        prev_swapped = False
+        prev_prev_in_box = {}
+        prev_flagged_sk = set()
+        for r in rows:
+            fr = int(r["frame"])
+            x1, y1 = float(r["face_x1"]), float(r["face_y1"])
+            x2, y2 = float(r["face_x2"]), float(r["face_y2"])
+            fw = x2 - x1
+            d = diem_dung_duoc(L, clip, fr)
+            # Kiểm tra có đang bị đảo trái/phải hay không để tránh nhầm đổi nhãn thành nhảy điểm
+            swapped = False
+            for trai, phai in (("mattrai", "matphai"), ("longmaytrai", "longmayphai")):
+                xs_l = [d[i][0] for i in SKELETON[trai] if i in d]
+                xs_r = [d[i][0] for i in SKELETON[phai] if i in d]
+                if xs_l and xs_r and (sum(xs_l) / len(xs_l)) >= (sum(xs_r) / len(xs_r)):
+                    swapped = True
+            # 1. Điểm nằm ngoài hộp mặt
+            in_box = {}
+            oob_here = []
+            for pid, (x, y) in d.items():
+                if x1 <= x <= x2 and y1 <= y <= y2:
+                    in_box[pid] = (x, y)
+                else:
+                    oob_here.append(str(pid))
+            if oob_here:
+                ngoai_hop.append(fr)
+                ngoai_ids.update(oob_here)
+            # 2. Skeleton nhảy > 10% bề rộng mặt giữa hai frame liên tiếp (bỏ qua biên đảo trái/phải và điểm ngoài hộp)
+            cur_flagged_sk = set()
+            if prev_fr is not None and fr == prev_fr + 1 and fw > 0 and not swapped and not prev_swapped:
+                nguong = 0.10 * fw
+                for sk, pids in SKELETON.items():
+                    chung = [p for p in pids if p in in_box and p in prev_in_box]
+                    if not chung:
+                        continue
+                    cx1 = sum(prev_in_box[p][0] for p in chung) / len(chung)
+                    cy1 = sum(prev_in_box[p][1] for p in chung) / len(chung)
+                    cx2 = sum(in_box[p][0] for p in chung) / len(chung)
+                    cy2 = sum(in_box[p][1] for p in chung) / len(chung)
+                    if math.hypot(cx2 - cx1, cy2 - cy1) > nguong:
+                        # Nếu frame trước vừa bị nhảy 1 frame và frame này quay về gần vị trí f-2 thì không cờ lại
+                        if sk in prev_flagged_sk and sk in prev_prev_in_box:
+                            bx, by = prev_prev_in_box[sk]
+                            if math.hypot(cx2 - bx, cy2 - by) <= nguong:
+                                continue
+                        cur_flagged_sk.add(sk)
+                        nhay_sk.add(sk)
+                        prev_prev_in_box[sk] = (cx1, cy1)
+                if cur_flagged_sk:
+                    nhay.append(fr)
+            prev_fr, prev_in_box, prev_swapped = fr, in_box, swapped
+            prev_flagged_sk = cur_flagged_sk
+            # 3. Thứ tự dọc mắt < mũi < miệng (mức thấp)
+            ym = [d[i][1] for i in SKELETON["mattrai"] + SKELETON["matphai"] if i in d]
+            yn = [d[i][1] for i in SKELETON["songmui"] if i in d]
+            yk = [d[i][1] for i in SKELETON["moingoai"] + SKELETON["moitrong"] if i in d]
+            y_mat = sum(ym) / len(ym) if ym else None
+            y_mui = sum(yn) / len(yn) if yn else None
+            y_mieng = sum(yk) / len(yk) if yk else None
+            bad_v = []
+            if y_mat is not None and y_mui is not None and y_mat >= y_mui:
+                bad_v.append("mat>=mui")
+            if y_mui is not None and y_mieng is not None and y_mui >= y_mieng:
+                bad_v.append("mui>=mieng")
+            if y_mat is not None and y_mieng is not None and y_mat >= y_mieng:
+                bad_v.append("mat>=mieng")
+            if bad_v:
+                thu_tu.append(fr)
+                thu_tu_ly_do.update(bad_v)
+        for s, e in gop_frame(ngoai_hop):
+            flag("dms", clip, f"{s}-{e}", "diem_ngoai_hop", "tb", "Bài 3",
+                 "điểm ngoài hộp mặt: " + ",".join(sorted(ngoai_ids, key=int)))
+        for s, e in gop_frame(nhay):
+            flag("dms", clip, f"{s}-{e}", "nhay_diem", "tb", "Bài 3",
+                 "skeleton nhảy >10% bề rộng mặt: " + ",".join(sorted(nhay_sk)))
+        for s, e in gop_frame(thu_tu):
+            flag("dms", clip, f"{s}-{e}", "thu_tu_doc", "thap", "Bài 3",
+                 "thứ tự dọc bất thường (cần mở ảnh, mặt ngửa có thể hợp lệ): " + ",".join(sorted(thu_tu_ly_do)))
 
 # =====================================================================
 def main():
