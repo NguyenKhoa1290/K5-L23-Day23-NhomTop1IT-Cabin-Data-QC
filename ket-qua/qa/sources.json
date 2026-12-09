@@ -1,0 +1,19 @@
+{
+  "status": "provisional_unmerged_snapshots",
+  "commits": {
+    "A": "16ccbcb07641aadc00d53d871dd62da0a96b6360",
+    "B": "a188f69b1e7f10f53364d2866d0f15148b409f40",
+    "C": "3d440bb1ebb6209e602cb0646fc9ad9f0c192b37",
+    "D": "545a8edb933b4207f49836fe1888e98b8944a576"
+  },
+  "lots": [
+    "luyen/CAB-L01",
+    "lo/CAB-B01"
+  ],
+  "issue_provenance": {
+    "A": "Existing main issue list; I-001..I-013 retained.",
+    "B": "User-supplied issue_B_dms.csv; I-014..I-025 retained.",
+    "C": "Seven decisions in personal report at the pinned C commit; actions summarized by E.",
+    "D": "Fifteen issue rows at the pinned D commit; user confirmed D completed verification on 2026-12-09."
+  }
+}

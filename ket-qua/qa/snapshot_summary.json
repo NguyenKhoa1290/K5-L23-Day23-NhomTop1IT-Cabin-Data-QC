@@ -1,0 +1,74 @@
+{
+  "status": "provisional_unmerged_snapshots",
+  "commits": {
+    "A": "16ccbcb07641aadc00d53d871dd62da0a96b6360",
+    "B": "a188f69b1e7f10f53364d2866d0f15148b409f40",
+    "C": "3d440bb1ebb6209e602cb0646fc9ad9f0c192b37",
+    "D": "545a8edb933b4207f49836fe1888e98b8944a576"
+  },
+  "functions": {
+    "A": [
+      "hoso_danh_tinh_co_ban",
+      "todo1_hoso_phieu",
+      "todo2_hoso_chia_tap_ma_tran",
+      "tuychon_danh_tinh_nang_cao"
+    ],
+    "B": [
+      "dms_bang_su_kien",
+      "todo3_dms_su_kien_vs_frame",
+      "todo4_dms_ear",
+      "tuychon_dms_mar_kich_ban"
+    ],
+    "C": [
+      "todo5_bai3_cau_truc",
+      "tuychon_bai3_vi_tri"
+    ],
+    "D": [
+      "oms_bai1_co_ban",
+      "todo6_bai2_mat_na",
+      "todo7_bai4_pose",
+      "tuychon_oms_nang_cao"
+    ]
+  },
+  "lots": {
+    "CAB-L01": {
+      "flags": 46,
+      "by_member": {
+        "A": 19,
+        "B": 7,
+        "C": 5,
+        "D": 15
+      },
+      "by_part_level": {
+        "hoso|cao": 16,
+        "hoso|tb": 3,
+        "dms|cao": 9,
+        "dms|tb": 3,
+        "oms|cao": 10,
+        "oms|thap": 3,
+        "oms|tb": 2
+      },
+      "report_sha256": "85aec2548a467648b10573324b978c994a63a220590b2ed9bcbcfa2d57554997"
+    },
+    "CAB-B01": {
+      "flags": 72,
+      "by_member": {
+        "A": 29,
+        "B": 12,
+        "C": 7,
+        "D": 24
+      },
+      "by_part_level": {
+        "hoso|cao": 26,
+        "hoso|tb": 3,
+        "dms|cao": 13,
+        "dms|tb": 5,
+        "dms|thap": 1,
+        "oms|cao": 15,
+        "oms|tb": 3,
+        "oms|thap": 6
+      },
+      "report_sha256": "2d491127b18e3359677e40fc07c47e9a62b67444d4363e88299f6fff7eb3f8b2"
+    }
+  }
+}

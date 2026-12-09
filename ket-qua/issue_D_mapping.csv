@@ -1,0 +1,16 @@
+member,source_issue_id,ma_issue,phan,doi_tuong,vi_tri,quy_tac_script,evidence_commit
+D,I-001,I-033,oms,3,ann=15;18,trung_ghe,545a8edb933b4207f49836fe1888e98b8944a576
+D,I-002,I-034,oms,9,ann=51,tre_ghe_lai,545a8edb933b4207f49836fe1888e98b8944a576
+D,I-003,I-035,oms,12,ann=85,thieu_thuoc_tinh,545a8edb933b4207f49836fe1888e98b8944a576
+D,I-004,I-036,oms,17,ann=117,thieu_mat_na,545a8edb933b4207f49836fe1888e98b8944a576
+D,I-005,I-037,oms,19,ann=131;132,mat_na_trung,545a8edb933b4207f49836fe1888e98b8944a576
+D,I-006,I-038,oms,21,ann=146;145,mat_na_phu_tay,545a8edb933b4207f49836fe1888e98b8944a576
+D,I-007,I-039,oms,33,ann=219,thieu_mat_na,545a8edb933b4207f49836fe1888e98b8944a576
+D,I-008,I-040,oms,38,ann=246,thieu_mat_na,545a8edb933b4207f49836fe1888e98b8944a576
+D,I-009,I-041,oms,23,ann=160,pose_dao_lr,545a8edb933b4207f49836fe1888e98b8944a576
+D,I-010,I-042,oms,26,ann=180,pose_occ_out,545a8edb933b4207f49836fe1888e98b8944a576
+D,I-011,I-043,oms,28,ann=194,pose_thieu_scope,545a8edb933b4207f49836fe1888e98b8944a576
+D,I-012,I-044,oms,31,ann=206,thieu_pose,545a8edb933b4207f49836fe1888e98b8944a576
+D,I-013,I-045,oms,15,ann=107;106,ghe_tre_lech,545a8edb933b4207f49836fe1888e98b8944a576
+D,I-014,I-046,oms,31,ann=206,belt_khong_can_cu,545a8edb933b4207f49836fe1888e98b8944a576
+D,I-015,I-047,oms,33,ann=219,belt_khong_can_cu,545a8edb933b4207f49836fe1888e98b8944a576

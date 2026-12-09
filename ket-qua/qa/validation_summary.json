@@ -1,0 +1,35 @@
+{
+  "issue_count": 47,
+  "decisions": {
+    "loi_that": 46,
+    "hop_le": 1
+  },
+  "issue_report_matches": 47,
+  "oms_high_covered": 15,
+  "evidence_image_count": 36,
+  "hoso_crosschecked": 13,
+  "hoso_outside_checked": 10,
+  "hoso_outside_inconsistencies": 0,
+  "oms_outside_pending": [
+    1,
+    4,
+    7,
+    13,
+    14,
+    22,
+    24,
+    32,
+    35,
+    40
+  ],
+  "image_count": 40,
+  "image_dimensions": [
+    [
+      1280,
+      800
+    ]
+  ],
+  "bbox_format": "COCO XYWH pixels -> XYXY pixels via (x,y,x+w,y+h)",
+  "bbox_annotation_count": 264,
+  "bbox_geometry_issues": []
+}
