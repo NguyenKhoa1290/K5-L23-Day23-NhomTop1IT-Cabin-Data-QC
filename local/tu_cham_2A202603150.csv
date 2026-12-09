@@ -1,0 +1,7 @@
+﻿nhom_ky_nang,buoi,diem_1_den_3,bang_chung (1 câu),viec_cu_the_truoc_Day24
+"Thu thập (theo yêu cầu, theo lỗi model, dataset công khai)",Day 16,2,Kiểm tra ma trận phủ và ghi lại các ô thiếu dữ liệu.,Xem lại yêu cầu từng ô để đề xuất bổ sung dữ liệu.
+Synthetic & domain gap,Day 17–18,2,Kiểm tra dữ liệu synthetic nằm trong tập test khi kiểm chéo hồ sơ.,Ôn lại quy tắc chia tập cho dữ liệu thật và synthetic.
+Pipeline & active learning,Day 19,2,Đối chiếu danh sách issue với report chạy lại sau khi tích hợp code.,Kiểm tra lại luồng từ script đến report và issue list.
+Road elements & SVM,Day 20,3,"Phụ trách Job 48 (40/40 frame c07–c08, 13 track) trên CVAT và lập nhật ký 6 ca khó kèm bằng chứng frame/tọa độ theo guideline v0.",Ôn lại cách chuẩn bị đặc trưng và đánh giá mô hình SVM.
+Gán nhãn DMS & OMS,Day 21–22,3,"Tổng hợp cờ DMS/OMS và kiểm 10 ảnh OMS ngoài cờ, không phát hiện lỗi.",Xem lại cách phân biệt lỗi nhãn với lỗi landmark.
+"Cabin: thu, đồng ý, script QC",Day 23,3,"Tổng hợp 46 issue, đủ 14 cờ OMS mức cao và hoàn thiện Ô 4.",Đối chiếu report ở commit nộp bài và soát các tệp bàn giao.
