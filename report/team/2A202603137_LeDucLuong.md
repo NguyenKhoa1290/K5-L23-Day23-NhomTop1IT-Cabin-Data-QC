@@ -26,7 +26,7 @@
      - `cab_1001` `180-180` (`nhay_diem`, `loi_that`) — `ket-qua/issue/C_dms_cab_1001_f180_nhay_diem.png`
      - `cab_1007` `90-90` (`diem_ngoai_hop`, `loi_that`) — `ket-qua/issue/C_dms_cab_1007_f90_diem_ngoai_hop.png`
      - `cab_1006` `122-188` (`thu_tu_doc`, `hop_le`) — `ket-qua/issue/C_dms_cab_1006_f150_thu_tu_doc.png`
-   - **Kiểm chéo phần OMS của Thành viên D:** `<Chờ Thành viên D push nhánh feat/d-oms để bổ sung 1 câu bằng chứng kiểm chéo trước khi chốt nộp>`.
+   - **Kiểm chéo phần OMS của Thành viên D (`2A202603121` — Trịnh Xuân Toàn, nhánh `feat/d-oms` commit `545a8ed`):** Đã kiểm tra code `todo6_bai2_mat_na`, `todo7_bai4_pose`, `tuychon_oms_nang_cao` trên `luyen/CAB-L01` (đạt 7/7 bắt buộc và 3/3 điểm cộng OMS) và mở ảnh `xem_oms_*.png` trên `lo/CAB-B01`, qua đó phát hiện và gửi feedback sửa lỗi logic `belt_khong_can_cu` (cờ nhầm ảnh 31 `ann=206` do không loại trường hợp `points` rỗng và dùng `all` thay vì `any`) cùng 3 dòng kết luận/hướng sửa chưa đúng trong `issue_list.csv` (ảnh 31, 33, 38).
 
 ## Điều rút ra
 
