@@ -1,9 +1,9 @@
 # Hồ sơ gói dữ liệu cabin — Ô 4: QC CAB-B01
 
 - Nhóm: NhomTop1IT (K5 · L23).
-- Người tổng hợp: Bùi Văn Thắng — 2A202603150 (E).
+- Người tổng hợp: Bùi Văn Thắng — 2A202603150 (E); Nhóm trưởng duyệt & tích hợp `main`: Nguyễn Đăng Khoa — 2A202603168 (A).
 - Ngày cập nhật: 2026-12-09.
-- Trạng thái: **hoàn thành QC và đối chiếu số liệu; D đã kiểm chéo, xác nhận hoàn tất; sẵn sàng bàn giao nhóm trưởng**.
+- Trạng thái: **hoàn thành QC, kiểm chéo đầy đủ và đã tích hợp toàn bộ PR (#1, #2, #4, #5) vào `main`; sẵn sàng nộp bài**.
 - Guideline: Day21-DMS, Day22-OMS, Day23-Hồ sơ; mã theo `docs/ma-quy-tac.md`.
 - Nguồn số liệu: `ket-qua/report_CAB-B01.csv`, sinh trực tiếp bằng `python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv`.
 - Code D được tích hợp từ `7ff2b56`; dấu kiểm SHA-256 của checker nằm trong `ket-qua/qa/current_summary.json`. Không dùng lại số liệu lịch sử 51/72 cờ hoặc report 84 cờ của riêng nhánh D.
@@ -108,9 +108,9 @@
 
 ## 4. Quyết định lô và điều kiện bàn giao
 
-**Quyết định QC đề xuất trong hồ sơ: Hold (tạm giữ lô).** Hồ sơ QC đã hoàn thành; các thành viên đã đồng ý theo thông báo của Bùi Văn Thắng, D đã xác nhận kiểm chéo phần E. Giữ nguyên đề xuất Hold căn cứ các issue dưới đây; nhóm trưởng tiếp nhận hồ sơ và ghi nhận quyết định khi bàn giao/nộp bài. Xác nhận qua người dùng được lưu đúng nguồn, không mô tả thành review chính thức trên GitHub.
+**Quyết định lô chính thức của nhóm: Hold (tạm giữ lô).** Hồ sơ QC đã hoàn thành đầy đủ; D đã kiểm chéo phần E (`ket-qua/qa/cross_review_D.json`), A đã kiểm chéo phần DMS của B, tích hợp toàn bộ vào `main`, chạy tái tạo xác nhận khớp 71/71 cờ (0 dòng lệch) và chốt quyết định **Hold** căn cứ các issue dưới đây:
 
 - I-001–I-005: dấu hiệu định danh; I-006–I-010: thiếu/sai/không hợp lệ phiếu (gồm C021 đã rút); I-011/I-012: synthetic ở test và rò rỉ P002; I-013: thiếu độ phủ.
 - I-014–I-031 và các issue OMS còn hiệu lực cần sửa nhãn đúng nguyên nhân; I-032 hợp lệ giữ nguyên, I-046 đã rút.
 - Trong bài nộp giữ nguyên dữ liệu lab; ghi hành động khắc phục thay vì sửa dữ liệu gốc.
-- D đã kiểm chéo số liệu Ô 4 với report sau tích hợp và xác nhận hoàn tất. A tích hợp nhánh E vào main, giữ các tệp báo cáo này trong hồ sơ nộp. Nếu code/đầu vào thay đổi phải đối chiếu lại 46 issue, 14/14 OMS cao và mẫu ngoài cờ trước nộp.
+- D đã kiểm chéo số liệu Ô 4 với report sau tích hợp và xác nhận hoàn tất; A đã tích hợp toàn bộ lên `main` và đối chiếu lại đủ 46/46 issue, 14/14 cờ OMS mức cao, 8/8 unit tests PASS và 0 thay đổi ở dữ liệu gốc (`lo/`, `luyen/`). Nếu có thay đổi code/đầu vào về sau, phải chạy lại `report_CAB-B01.csv` và đối chiếu lại toàn bộ trước khi mở khóa lô.
