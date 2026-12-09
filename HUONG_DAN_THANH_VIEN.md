@@ -123,6 +123,8 @@ Tài liệu này quy định rõ phần việc, mã quy tắc, cách kiểm tra 
 ---
 
 ### Thành viên D — OMS (Bài 1, Bài 2 Mặt nạ dây, Bài 4 Pose)
+- **MSSV:** `2A202603121`
+- **Họ và tên:** `Trinh Xuan Toan`
 - **Người kiểm chéo phần việc của D:** Thành viên **C**
 - **D kiểm chéo phần việc của:** Thành viên **E**
 

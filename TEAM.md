@@ -9,8 +9,8 @@
 | `<MSSV_A>` | `<Họ tên A>` (Nhóm trưởng) | Setup fork, tích hợp script, TODO-1, TODO-2 (+ danh tính nâng cao), xác nhận cờ Hồ sơ, soát hồ sơ nộp | `<Họ tên E>` |
 | `<MSSV_B>` | `<Họ tên B>` | TODO-3, TODO-4 (+ MAR/kịch bản), xác nhận cờ DMS (sự kiện & EAR), kiểm mẫu ngoài cờ DMS | `<Họ tên A>` |
 | `<MSSV_C>` | `<Họ tên C>` | TODO-5 (+ vị trí Bài 3), xác nhận cờ Bài 3, phụ trách `ket-qua/prompt_ai.md` (5 sai / 5 đúng) | `<Họ tên B>` |
-| `<MSSV_D>` | `<Họ tên D>` | TODO-6, TODO-7 (+ OMS nâng cao), mở ảnh xác nhận cờ OMS mức `cao` (Bài 1, 2, 4) | `<Họ tên C>` |
-| `<MSSV_E>` | `<Họ tên E>` | Đồng xác nhận cờ OMS mức `cao`, kiểm mẫu ngoài cờ, chuẩn hóa `ket-qua/issue_list.csv`, viết chính Ô 4 (`group_report.md`) | `<Họ tên D>` |
+| `2A202603121` | `Trinh Xuan Toan` | TODO-6, TODO-7 (+ OMS nâng cao), mở ảnh xác nhận cờ OMS mức `cao` (Bài 1, 2, 4) | `<Họ tên C>` |
+| `<MSSV_E>` | `<Họ tên E>` | Đồng xác nhận cờ OMS mức `cao`, kiểm mẫu ngoài cờ, chuẩn hóa `ket-qua/issue_list.csv`, viết chính Ô 4 (`group_report.md`) | `Trinh Xuan Toan` |
 
 | Việc | Người phụ trách | Bằng chứng |
 | --- | --- | --- |
