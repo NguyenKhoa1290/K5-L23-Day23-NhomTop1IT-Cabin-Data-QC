@@ -78,7 +78,6 @@ oms,15,ann=107,seat_theo_hong,tb,OMS nâng cao,seat=S5 nhưng trung điểm hôn
 oms,15,ann=107;106,ghe_tre_lech,cao,OMS nâng cao,trẻ nằm trong box ghế trẻ 106 nhưng seat khác S4
 oms,15,ann=106,ghe_tre_khong_tre,thap,OMS nâng cao,ghế trẻ S4 không có person age=child kèm theo
 oms,18,ann=128,ghe_tre_khong_tre,thap,OMS nâng cao,ghế trẻ S5 không có person age=child kèm theo
-oms,31,ann=206,belt_khong_can_cu,cao,OMS nâng cao,belt=fastened nhưng cả hai vai không Visible
 oms,33,ann=219,belt_khong_can_cu,cao,OMS nâng cao,belt=fastened nhưng cả hai vai không Visible
 oms,36,ann=237,ghe_tre_khong_tre,thap,OMS nâng cao,ghế trẻ S3 không có person age=child kèm theo
 oms,37,ann=242,ghe_tre_khong_tre,thap,OMS nâng cao,ghế trẻ S4 không có person age=child kèm theo

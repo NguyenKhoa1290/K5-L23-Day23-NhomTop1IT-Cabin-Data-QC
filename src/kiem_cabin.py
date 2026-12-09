@@ -256,6 +256,7 @@ def todo6_bai2_mat_na(L):
                              f"ann={belt['id']};{person_id}",
                              "mat_na_phu_tay", "cao", "Bài 2",
                              f"cổ tay pose {point_id} Visible nằm trong mặt nạ dây {belt['id']}")
+                        break
 
         for i, a in enumerate(belts):
             ma_a = masks.get(a["id"])
@@ -295,28 +296,33 @@ def todo7_bai4_pose(L):
                      "person không có pose/skeleton")
                 continue
 
-            for point_id, point in points.items():
-                if point["occluded"] == "1" and point["outside"] == "1":
-                    flag("oms", image_id, f"ann={person_id}",
-                         "pose_occ_out", "cao", "Bài 4",
-                         f"pose point {point_id} vừa occluded vừa outside")
+            occ_out = [
+                point_id for point_id, point in sorted(points.items())
+                if point["occluded"] == "1" and point["outside"] == "1"
+            ]
+            if occ_out:
+                flag("oms", image_id, f"ann={person_id}",
+                     "pose_occ_out", "cao", "Bài 4",
+                     f"pose point {', '.join(map(str, occ_out))} vừa occluded vừa outside")
 
             visible = [
                 point_id for point_id, point in points.items()
                 if point["x"] != "" and point["occluded"] == "0" and point["outside"] == "0"
             ]
             co_moc_dau = any(point_id in range(1, 6) for point_id in visible)
-            scope = next(iter(points.values())).get("scope", "")
-            if co_moc_dau and len(visible) < 6 and scope != "UNCERTAIN_SCOPE":
+            co_scope = any(point.get("scope") == "UNCERTAIN_SCOPE" for point in points.values())
+            if co_moc_dau and len(visible) < 6 and not co_scope:
                 flag("oms", image_id, f"ann={person_id}", "pose_thieu_scope", "cao", "Bài 4",
                      f"chỉ có {len(visible)} điểm Visible mà scope không phải UNCERTAIN_SCOPE")
 
             p6, p7 = points.get(6), points.get(7)
             p12, p13 = points.get(12), points.get(13)
             dao_lr = False
-            if p6 and p7 and p6["x"] != "" and p7["x"] != "":
+            if (p6 and p7 and p6["x"] != "" and p7["x"] != ""
+                    and p6["outside"] == "0" and p7["outside"] == "0"):
                 dao_lr = dao_lr or float(p7["x"]) > float(p6["x"])
-            if p12 and p13 and p12["x"] != "" and p13["x"] != "":
+            if (p12 and p13 and p12["x"] != "" and p13["x"] != ""
+                    and p12["outside"] == "0" and p13["outside"] == "0"):
                 dao_lr = dao_lr or float(p13["x"]) > float(p12["x"])
             if dao_lr:
                 flag("oms", image_id, f"ann={person_id}", "pose_dao_lr", "cao", "Bài 4",
@@ -350,7 +356,8 @@ def tuychon_oms_nang_cao(L):
             points = L["pose"].get(person_id, {})
 
             p12, p13 = points.get(12), points.get(13)
-            if p12 and p13 and p12["x"] != "" and p13["x"] != "":
+            if (p12 and p13 and p12["x"] != "" and p13["x"] != ""
+                    and p12["outside"] == "0" and p13["outside"] == "0"):
                 x = (float(p12["x"]) + float(p13["x"])) / 2
                 y = (float(p12["y"]) + float(p13["y"])) / 2
                 ghe_theo_hong = None
@@ -363,14 +370,15 @@ def tuychon_oms_nang_cao(L):
                     flag("oms", image_id, f"ann={person_id}", "seat_theo_hong", "tb", "OMS nâng cao",
                          f"seat={at.get('seat')} nhưng trung điểm hông thuộc {ghe_theo_hong}")
 
-            p6, p7 = points.get(6), points.get(7)
-            vai_visible = all(
-                p and p["x"] != "" and p["occluded"] == "0" and p["outside"] == "0"
-                for p in (p6, p7)
-            )
-            if at.get("belt") == "fastened" and not vai_visible:
-                flag("oms", image_id, f"ann={person_id}", "belt_khong_can_cu", "cao", "OMS nâng cao",
-                     "belt=fastened nhưng cả hai vai không Visible")
+            if points:
+                p6, p7 = points.get(6), points.get(7)
+                co_vai_visible = any(
+                    p and p["x"] != "" and p["occluded"] == "0" and p["outside"] == "0"
+                    for p in (p6, p7)
+                )
+                if at.get("belt") == "fastened" and not co_vai_visible:
+                    flag("oms", image_id, f"ann={person_id}", "belt_khong_can_cu", "cao", "OMS nâng cao",
+                         "belt=fastened nhưng cả hai vai không Visible")
 
             px, py, pw, ph = person["bbox"]
             person_cx, person_cy = px + pw / 2, py + ph / 2
