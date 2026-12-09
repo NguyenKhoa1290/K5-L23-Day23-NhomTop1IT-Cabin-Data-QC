@@ -1,51 +1,30 @@
-# Bằng chứng QA trước tích hợp — 2026-12-09
+# Bằng chứng QA — bản sau tích hợp D
 
-Đây là dữ liệu QA tạm của E, không thay thế `ket-qua/report_CAB-B01.csv` cuối.
+Nguồn số liệu hiện tại là `ket-qua/report_CAB-B01.csv`, sinh từ checker A–D tích hợp trên nhánh E với bản D `7ff2b56`. **71 cờ, 23 OMS, 14 OMS cao, 46 issue hiệu lực**. Xem current_summary.json để biết dấu kiểm SHA-256 của mã nguồn.
 
-## Nguồn cố định
-
-- A: `16ccbcb07641aadc00d53d871dd62da0a96b6360`
-- B: `a188f69b1e7f10f53364d2866d0f15148b409f40`
-- C: `3d440bb1ebb6209e602cb0646fc9ad9f0c192b37`
-- D: `545a8edb933b4207f49836fe1888e98b8944a576`
-
-`src/qa_snapshot.py` nạp riêng mỗi checker, gọi đúng nhóm hàm được giao A/B/C/D và gộp các dòng đầu ra. Mỗi namespace có FLAGS riêng; các hàm cơ bản DMS/OMS chỉ gọi một lần. Kiểm tra `cabin_chuan.py` và `cham_report.py` trùng với snapshot trước khi chạy. Không merge hoặc sửa code checker.
-
-Chạy lại từ gốc repo sau khi fetch các commit:
+## Tái tạo kết quả
 
 ```powershell
-python -X utf8 -B src/qa_snapshot.py --sources ket-qua/qa/sources.json
-python -X utf8 -B -m unittest discover tests
+python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv
+python src/kiem_cabin.py luyen/CAB-L01 --out r_luyen.csv
+python src/cham_report.py r_luyen.csv luyen/dap_an_CAB-L01.csv
+python -m unittest discover tests
 ```
 
-Lệnh snapshot chỉ tái tạo report, log chấm và snapshot_summary. Các bảng kiểm issue/hồ sơ và mẫu kiểm được lập cho trạng thái 47 issue hiện tại; phải đối chiếu lại khi nguồn thay đổi. Tests sẵn có chỉ chạy trên checker hiện tại của nhánh, chưa chứng minh code sau merge.
+Lô luyện bắt buộc P=92,86%, R=100%; 8 tests PASS. Báo cáo chấm tại grade_current_CAB-L01.txt.
 
-## Tệp kết quả
+## Tệp bằng chứng
 
-| Tệp | Ý nghĩa |
-| --- | --- |
-| sources.json | Commit nguồn, phạm vi và nguồn xác nhận A–D |
-| report_CAB-L01_preview.csv | Tổng đầu ra trên lô luyện |
-| report_CAB-B01_preview.csv | 72 cờ tạm trên lô chấm |
-| grade_CAB-L01.txt | Chấm tổng snapshot: P bắt buộc 92,86%, R 100% |
-| grade_A_hoso.txt | A: 11/11 lỗi, 0 cờ nhầm |
-| snapshot_summary.json | Số cờ và SHA-256 report để đối chiếu lần chạy |
-| issue_report_check.csv | 47/47 dòng khớp report và có đường dẫn bằng chứng hợp lệ |
-| hoso_crosscheck.csv | Giá trị nguồn đối chiếu 13 issue A |
-| hoso_outside_sample.csv | 10 dòng ngoài cờ, kết quả đối chiếu nhất quán CSV |
-| dms_outside_scope_check.csv | Phạm vi ứng viên không bị cờ DMS sau gộp A–D; chờ B đối chiếu mẫu đã xem |
-| feedback_D.md | Feedback kiểm chéo C → D và hai trường hợp E tái hiện, chờ D xử lý |
-| oms_outside_review.csv | 10 mẫu ảnh ngoài cờ, chờ người xem điền kết quả |
-| ngoai_co/ | 10 ảnh có nhãn dựng bằng src/xem.py để người kiểm mở |
-| validation_summary.json | Độ phủ OMS cao, số ảnh, kiểm kích thước và hình học bbox |
+- current_summary.json, validation_summary.json: số liệu checker tích hợp và độ phủ issue.
+- current_issue_report_check.csv, issue_report_check.csv: 46/46 issue khớp, 14/14 OMS cao bao phủ.
+- retired_I-046.json: lịch sử cờ nhầm ảnh 31/ann=206 đã được rút, không tái dùng mã.
+- hoso_crosscheck.csv, hoso_outside_sample.csv: kiểm chéo 13 issue A và 10 dòng hồ sơ ngoài cờ.
+- oms_outside_review.csv, ngoai_co/: 10 ảnh đã được Bùi Văn Thắng kiểm và báo không có lỗi; người xác nhận đã được ghi. E kiểm lại cả 10 vẫn ngoài cờ sau tích hợp D.
+- dms_outside_scope_check.csv: khoảng ứng viên không bị cờ chung; không tính là bằng chứng B đã xem hết các khoảng. Báo cáo B có kết quả định tính, không dùng tỷ lệ 0/720 frame cho toàn nhóm.
+- feedback_D.md: lịch sử feedback đã được D xử lý tại 7ff2b56; xem kết luận kiểm ảnh mới trong issue_list.csv.
+- sources.json: nguồn code/tài liệu, hash CSV C chính thức (bản gốc trong local/ bị Git bỏ qua).
+- report_*_preview.csv, snapshot_summary.json, grade_CAB-L01.txt: đầu ra phụ từ các hàm tại commit cố định, không thay thế report chính thức. Kết quả mới đã khớp theo nội dung dòng với report tích hợp.
 
-COCO bbox là XYWH pixel, đổi XYXY qua x+w, y+h; 40 ảnh 1280×800 và 264 bbox không phát hiện vượt biên/diện tích không dương. Không có dữ liệu YOLO trong phép kiểm này. Kiểm hình học không chứng minh nhãn đúng về nội dung.
+## Bàn giao
 
-## Hạn chế và cách chốt
-
-- Không có đáp án CAB-B01; không tính recall CAB-B01 từ danh sách issue.
-- Cờ cùng nguyên nhân và mẫu chọn có chủ đích không phải lỗi độc lập hoặc mẫu ngẫu nhiên đại diện.
-- OMS ngoài cờ đang chờ kiểm tay. B đã báo kết quả DMS trong báo cáo cá nhân, nhưng cần chốt lại khoảng ngoài cờ sau khi thêm quy tắc C. Không dùng 0/720 frame như tỷ lệ ngoài cờ chung, và không tính 400 frame ứng viên E lọc là đã kiểm tay.
-- CSV chính thức của C đã được nhận và lưu nguyên bản tại `local/issue_rows_C_gui_E.csv` (Git bỏ qua). Hash SHA-256 nằm trong `sources.json`; nội dung xác nhận được lưu trong issue list và C-001–C-007 được ánh xạ thành I-026–I-032.
-- C đã hoàn tất kiểm chéo D và báo các vấn đề chưa được sửa tại commit D hiện tại. Nhãn nguồn 46 lỗi thật/1 hợp lệ chưa phải kết quả xác nhận cuối sau feedback này.
-- Sau khi A tích hợp, chạy checker chuẩn để sinh `ket-qua/report_CAB-B01.csv`, so với bản tạm và kiểm lại 100% OMS cao. Cập nhật lại Ô 4 và tất cả số liệu còn thay đổi.
+D kiểm chéo Ô 4 với report; A tích hợp nhánh E và xác nhận bản nộp cuối. Các số liệu lịch sử 47 issue, 15 OMS cao, 24 OMS và report thiếu D 51 cờ không còn dùng. Đầu vào lab được giữ nguyên; hành động sửa trong issue list là đề xuất khắc phục, không phải nhãn đầu vào đã sửa.

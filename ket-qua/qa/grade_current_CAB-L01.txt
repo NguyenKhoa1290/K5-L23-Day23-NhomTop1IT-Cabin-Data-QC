@@ -1,7 +1,7 @@
-Cờ: 34 | trúng riêng biệt: 24 | trùng: 10 | cờ nhầm: 0
-Bắt buộc: precision 100.0%, recall 84.6% (22/26)
-Điểm script bắt buộc: 33/40
-Điểm cộng: precision 100.0%, recall 40.0% (2/5)
+Cờ: 46 | trúng riêng biệt: 31 | trùng: 10 | cờ nhầm: 5
+Bắt buộc: precision 92.9%, recall 100.0% (26/26)
+Điểm script bắt buộc: 40/40
+Điểm cộng: precision 62.5%, recall 100.0% (5/5)
 
 Recall theo loại lỗi:
   bat_buoc dms dao_trai_phai: 1/1
@@ -20,27 +20,24 @@ Recall theo loại lỗi:
   bat_buoc hoso synth_trong_test: 2/2
   bat_buoc hoso ten_that: 1/1
   bat_buoc hoso thieu_phieu: 1/1
-  bat_buoc oms mask_phu_tay: 0/1
-  bat_buoc oms pose_dao_lr: 0/1
-  bat_buoc oms pose_thieu_scope: 0/1
-  bat_buoc oms that_day_khong_mask: 0/1
+  bat_buoc oms mask_phu_tay: 1/1
+  bat_buoc oms pose_dao_lr: 1/1
+  bat_buoc oms pose_thieu_scope: 1/1
+  bat_buoc oms that_day_khong_mask: 1/1
   bat_buoc oms thieu_thuoc_tinh: 1/1
   bat_buoc oms tre_ghe_lai: 1/1
   bat_buoc oms trung_ghe: 1/1
   diem_cong dms diem_ngoai_hop: 1/1
   diem_cong dms nhay_diem: 1/1
-  diem_cong oms belt_doan: 0/1
-  diem_cong oms seat_theo_dau: 0/1
-  diem_cong oms thieu_tre: 0/1
+  diem_cong oms belt_doan: 1/1
+  diem_cong oms seat_theo_dau: 1/1
+  diem_cong oms thieu_tre: 1/1
 
 Lỗi bỏ lọt:
-  CAB-L01-021 oms 8 ann=43  S1 belt=fastened nhưng thiếu mặt nạ dây chéo
-  CAB-L01-022 oms 9 ann=49;48  mặt nạ dây chéo S1 phủ cả bàn tay (chỉ tô pixel nhìn thấy)
-  CAB-L01-023 oms 10 ann=54  pose S1 đảo L/R (L phải là bên trái ảnh, số lẻ)
-  CAB-L01-025 oms 12 ann=69  pose S3 chỉ 5/17 điểm Visible mà không ghi UNCERTAIN_SCOPE
-  CAB-L01-014 oms 3 ann=19  người nghiêng đầu sang S4 nhưng hông ở S5; seat tính theo hông
-  CAB-L01-026 oms 13 ann=73  S4 bị che ngực nhưng belt=fastened (phải là unknown)
-  CAB-L01-028 oms 15 ann=83  trẻ trong ghế trẻ em S4 không có nhãn person (script chỉ thấy ghế trẻ em 'trống')
 
 Ca hợp lệ bị cờ nhầm:
-Cờ không khớp đáp án nào: 0
+  CAB-L01-029: ghế trẻ em trống (1 cờ)
+Cờ không khớp đáp án nào: 4
+  oms thieu_mat_na: 2
+  oms ghe_tre_khong_tre: 1
+  oms seat_theo_hong: 1

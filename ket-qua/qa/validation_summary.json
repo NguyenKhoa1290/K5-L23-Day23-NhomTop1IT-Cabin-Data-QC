@@ -1,45 +1,38 @@
 {
-  "issue_count": 47,
+  "status": "integrated_on_E_pending_D_cross_review_and_main_merge",
+  "checker_sha256": "a20b378a6e01aa25899f65c44e517872f99477ee16e2fce0f8e44a5398eb35e7",
+  "D_commit": "7ff2b56c0c687492be8e9830055aba0452fae8ac",
+  "report_path": "ket-qua/report_CAB-B01.csv",
+  "flags": 71,
+  "by_part": {
+    "hoso": 29,
+    "dms": 19,
+    "oms": 23
+  },
+  "by_part_level": {
+    "hoso|cao": 26,
+    "dms|cao": 13,
+    "oms|cao": 14,
+    "hoso|tb": 3,
+    "dms|tb": 5,
+    "oms|tb": 3,
+    "oms|thap": 6,
+    "dms|thap": 1
+  },
+  "issue_rows": 46,
+  "issue_rows_matching_current_report": 46,
+  "oms_high_covered": 14,
+  "retired_issue_ids": [
+    "I-046"
+  ],
   "decisions": {
-    "loi_that": 46,
+    "loi_that": 45,
     "hop_le": 1
   },
-  "issue_report_matches": 47,
-  "oms_high_covered": 15,
-  "evidence_image_count": 36,
-  "hoso_crosschecked": 13,
-  "hoso_outside_checked": 10,
-  "hoso_outside_inconsistencies": 0,
-  "oms_outside_pending": [
-    1,
-    4,
-    7,
-    13,
-    14,
-    22,
-    24,
-    32,
-    35,
-    40
-  ],
-  "image_count": 40,
-  "image_dimensions": [
-    [
-      1280,
-      800
-    ]
-  ],
-  "bbox_format": "COCO XYWH pixels -> XYXY pixels via (x,y,x+w,y+h)",
-  "bbox_annotation_count": 264,
-  "bbox_geometry_issues": [],
-  "decision_status": "source_labels_pending_D_resolution_of_C_feedback",
-  "oms_pending_recheck_ids": [
-    "I-039",
-    "I-040",
-    "I-046",
-    "I-047"
-  ],
-  "source_C_official_rows": 7,
-  "dms_outside_report_received": true,
-  "dms_outside_scope_status": "pending_reconciliation_against_combined_flags"
+  "oms_outside_reviewed": 10,
+  "oms_outside_errors_reported": 0,
+  "reviewer": "Bùi Văn Thắng (2A202603150)",
+  "required_unimplemented_functions": [],
+  "decision_status": "source_confirmations_updated_by_D_7ff2b56",
+  "remaining": "D kiểm chéo Ô 4 và A tích hợp PR E, duyệt quyết định lô; Ô 5 nộp riêng."
 }

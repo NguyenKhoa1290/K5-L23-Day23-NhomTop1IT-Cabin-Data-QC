@@ -1,4 +1,6 @@
-# Feedback kiểm chéo OMS cần D xử lý — 2026-12-09
+# Lịch sử feedback kiểm chéo OMS — 2026-12-09
+
+**Đã được D xử lý tại 7ff2b56 và tích hợp vào E.** Nội dung bên dưới là lịch sử phát hiện trước khi sửa. Kết luận hiện tại nằm trong issue_list.csv: I-039 sửa belt unknown, I-040 sửa seat S3; I-046 đã rút. Bước D kiểm chéo Ô 4 của E vẫn cần xác nhận riêng.
 
 Nguồn: báo cáo C tại `f77bbf2` trên `feat/c-bai3-ai`; code D hiện vẫn là `545a8ed`. C đã hoàn tất kiểm chéo và gửi feedback. Việc D đã xác nhận 15 cờ trước đó được giữ dấu nguồn; feedback mới này chưa có commit giải quyết.
 

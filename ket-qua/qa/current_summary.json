@@ -1,44 +1,38 @@
 {
-  "status": "blocked_missing_D_implementation",
-  "checker_commit": "2c9bc664562f0a33fa5cc12e96e8b77f830b41e8",
-  "main_commit": "0a6a38f9e5d38ca67727252500fd5c2ae3f2dd12",
+  "status": "integrated_on_E_pending_D_cross_review_and_main_merge",
+  "checker_sha256": "a20b378a6e01aa25899f65c44e517872f99477ee16e2fce0f8e44a5398eb35e7",
+  "D_commit": "7ff2b56c0c687492be8e9830055aba0452fae8ac",
   "report_path": "ket-qua/report_CAB-B01.csv",
-  "flags": 51,
+  "flags": 71,
   "by_part": {
     "hoso": 29,
     "dms": 19,
-    "oms": 3
+    "oms": 23
   },
   "by_part_level": {
     "hoso|cao": 26,
     "dms|cao": 13,
-    "oms|cao": 3,
+    "oms|cao": 14,
     "hoso|tb": 3,
     "dms|tb": 5,
+    "oms|tb": 3,
+    "oms|thap": 6,
     "dms|thap": 1
   },
-  "issue_rows": 47,
-  "issue_rows_matching_current_report": 35,
-  "unmatched_issue_ids": [
-    "I-036",
-    "I-037",
-    "I-038",
-    "I-039",
-    "I-040",
-    "I-041",
-    "I-042",
-    "I-043",
-    "I-044",
-    "I-045",
-    "I-046",
-    "I-047"
+  "issue_rows": 46,
+  "issue_rows_matching_current_report": 46,
+  "oms_high_covered": 14,
+  "retired_issue_ids": [
+    "I-046"
   ],
+  "decisions": {
+    "loi_that": 45,
+    "hop_le": 1
+  },
   "oms_outside_reviewed": 10,
   "oms_outside_errors_reported": 0,
   "reviewer": "Bùi Văn Thắng (2A202603150)",
-  "team_approval_provenance": "User reports A/B/C/D agreed; not represented as formal GitHub reviews.",
-  "required_unimplemented_functions": [
-    "todo6_bai2_mat_na",
-    "todo7_bai4_pose"
-  ]
+  "required_unimplemented_functions": [],
+  "decision_status": "source_confirmations_updated_by_D_7ff2b56",
+  "remaining": "D kiểm chéo Ô 4 và A tích hợp PR E, duyệt quyết định lô; Ô 5 nộp riêng."
 }

@@ -2,36 +2,31 @@
 
 - Nhóm: NhomTop1IT (K5 · L23).
 - Người tổng hợp: Bùi Văn Thắng — 2A202603150 (E).
-- Người duyệt: Nguyễn Đăng Khoa — 2A202603168 (A), chờ duyệt.
 - Ngày cập nhật: 2026-12-09.
-- Trạng thái: **BẢN NHÁP QA — chưa chốt nộp**. Các quy tắc A–D còn ở các nhánh riêng.
-- Guideline: Day21-DMS, Day22-OMS, Day23-Hồ sơ; mã quy tắc theo `docs/ma-quy-tac.md`.
-- Nguồn tạm: `ket-qua/qa/report_CAB-B01_preview.csv`, chạy từng phần được giao từ các commit ghi trong `ket-qua/qa/sources.json`. Đây là tổng đầu ra các nhánh, chưa kiểm chứng tích hợp trong một checker chung.
-- Nguồn cuối cần thay thế: `ket-qua/report_CAB-B01.csv`, sinh lại từ commit đã tích hợp và kiểm thử của nhóm trưởng. Chưa có tệp cuối này trên nhánh E.
+- Trạng thái: **đã chạy lại sau tích hợp A–D trên nhánh E; chờ D kiểm chéo và A tích hợp/duyệt bản nộp**.
+- Guideline: Day21-DMS, Day22-OMS, Day23-Hồ sơ; mã theo `docs/ma-quy-tac.md`.
+- Nguồn số liệu: `ket-qua/report_CAB-B01.csv`, sinh trực tiếp bằng `python src/kiem_cabin.py lo/CAB-B01 --out ket-qua/report_CAB-B01.csv`.
+- Code D được tích hợp từ `7ff2b56`; dấu kiểm SHA-256 của checker nằm trong `ket-qua/qa/current_summary.json`. Không dùng lại số liệu lịch sử 51/72 cờ hoặc report 84 cờ của riêng nhánh D.
 
-> **Cập nhật sau xác nhận kiểm ảnh:** Người dùng Bùi Văn Thắng đã kiểm đủ 10 ảnh OMS ngoài cờ và báo không có lỗi (0/10); đã ghi tên người xác nhận trong bảng. Người dùng thông báo A/B/C/D đã đồng ý. Tuy nhiên bản tích hợp kiểm chứng tại `2c9bc66` còn TODO-6/7 = pass, nên hồ sơ chưa thể chốt nộp. Report thực tế `ket-qua/report_CAB-B01.csv` có 51 cờ (29 hồ sơ, 19 DMS, 3 OMS); lô luyện P=100%, R=84,6%, 35/47 issue khớp. Các số liệu 72 cờ và P=92,86% bên dưới là **lịch sử snapshot**, không phải số liệu checker tích hợp cuối. Xem `ket-qua/qa/finalization_status.md`.
+## 1. Máy quét gì
 
-## 1. Lịch sử snapshot trước tích hợp (chưa dùng để nộp)
-
-| Phần | Số mục đầu vào | Tổng cờ tạm | Cao | Trung bình | Thấp |
+| Phần | Số mục đầu vào | Tổng cờ | Cao | Trung bình | Thấp |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Hồ sơ | 354 dòng manifest; 110 người; 56 phiếu; 354 dòng chia tập; 15 ô ma trận | 29 | 26 | 3 | 0 |
 | DMS | 8 clip; 2.880 frame; 11 sự kiện; 143.695 dòng landmark | 19 | 13 | 5 | 1 |
-| OMS | 40 ảnh; 264 annotation COCO; 96 skeleton pose, 1.632 dòng điểm | 24 | 15 | 3 | 6 |
-| **Tổng** | Các số mục khác đơn vị nên không cộng | **72** | **54** | **11** | **7** |
+| OMS | 40 ảnh; 264 nhãn COCO; 96 skeleton pose / 1.632 dòng điểm | 23 | 14 | 3 | 6 |
+| **Tổng** | Không cộng số mục khác đơn vị | **71** | **53** | **11** | **7** |
 
-Các phần được gọi: hồ sơ cơ bản đã chỉnh + TODO-1/2 + danh tính nâng cao (A); sự kiện cơ bản + TODO-3/4 + MAR/kịch bản (B); TODO-5 + vị trí Bài 3 (C); OMS cơ bản + TODO-6/7 + OMS nâng cao (D). Không gọi checker thiếu phiếu cơ bản cũ.
+Đã chạy TODO-1–7 và các phần nâng cao A/B/C/D; không gọi checker thiếu phiếu cơ bản cũ.
 
 ### Kết quả lô luyện CAB-L01
 
-- 46 cờ: 31 lỗi khớp riêng biệt, 10 cờ trùng theo grader, 5 cờ nhầm theo đáp án lô luyện.
-- Bắt buộc: precision **26/28 = 92,86%**, recall **26/26 = 100%**; grader lô luyện cho **40/40 điểm script**. Đây không phải điểm chấm CAB-B01.
+- 46 cờ; 31 lỗi khớp riêng biệt, 10 cờ trùng và 5 cờ bị grader tính nhầm.
+- Bắt buộc: precision **26/28 = 92,86%**, recall **26/26 = 100%**, grader lô luyện **40/40 điểm script**; không suy ra điểm CAB-B01.
 - Điểm cộng: precision **5/8 = 62,5%**, recall **5/5 = 100%**.
-- Riêng hồ sơ A: 19 cờ, 11 lỗi khớp riêng biệt, 8 trùng, 0 cờ nhầm; precision/recall bắt buộc đều 100%.
-- Log: `ket-qua/qa/grade_CAB-L01.txt`, `ket-qua/qa/grade_A_hoso.txt`.
-- 8/8 tests sẵn có chạy đạt trên code local nền `16ccbcb`; chưa coi đây là tests của code đã merge A–D.
+- 8/8 tests sẵn có PASS trên checker đã tích hợp. Log chấm: `ket-qua/qa/grade_current_CAB-L01.txt`.
 
-### Thống kê mã quy tắc trên CAB-B01, bản tạm
+### Thống kê theo mã quy tắc
 
 | Phần | Mã quy tắc | Mức | Số cờ |
 | --- | --- | --- | ---: |
@@ -61,7 +56,7 @@ Các phần được gọi: hồ sơ cơ bản đã chỉnh + TODO-1/2 + danh t�
 | hoso | `ro_ri_nguoi` | cao | 1 |
 | hoso | `synth_trong_test` | cao | 3 |
 | hoso | `thieu_phieu` | cao | 2 |
-| oms | `belt_khong_can_cu` | cao | 2 |
+| oms | `belt_khong_can_cu` | cao | 1 |
 | oms | `ghe_tre_khong_tre` | thap | 6 |
 | oms | `ghe_tre_lech` | cao | 1 |
 | oms | `mat_na_phu_tay` | cao | 1 |
@@ -76,56 +71,46 @@ Các phần được gọi: hồ sơ cơ bản đã chỉnh + TODO-1/2 + danh t�
 | oms | `tre_ghe_lai` | cao | 1 |
 | oms | `trung_ghe` | cao | 1 |
 
-## 2. Người xem gì và nguồn xác nhận
+## 2. Người xem gì
 
-### 2.1. Danh sách issue
+### 2.1. Xác nhận cờ
 
-`ket-qua/issue_list.csv` có **47 dòng**: 46 dòng kết luận `loi_that`, 1 dòng `hop_le`, từ các nguồn sau:
+| Nguồn | Mã chung | Số dòng |
+| --- | --- | ---: |
+| A: hồ sơ, E kiểm chéo bảng nguồn | I-001–I-013 | 13 |
+| B: DMS, kết luận và ảnh do B cung cấp | I-014–I-025 | 12 |
+| C: CSV chính thức C-001–C-007 và ảnh | I-026–I-032 | 7 |
+| D: kết luận kiểm ảnh cập nhật tại 7ff2b56 | I-033–I-045 và I-047 | 14 |
+| **Tổng** | Giữ mã đã bàn giao, không đánh lại | **46** |
 
-| Người cung cấp | Mã chung | Số dòng | Căn cứ |
-| --- | --- | ---: | --- |
-| A | I-001–I-013 | 13 | Hồ sơ A; E đã đối chiếu CSV nguồn, lưu `ket-qua/qa/hoso_crosscheck.csv` |
-| B | I-014–I-025 | 12 | File B gửi; đủ 16 ảnh bằng chứng; mã đã cấp giữ nguyên |
-| C | I-026–I-032 | 7 | CSV chính thức `issue_rows_C_gui_E.csv`, C-001–C-007: 6 lỗi thật, 1 hợp lệ; đủ 7 ảnh. Giữ nguyên điều khoản, hướng sửa và kết luận C gửi |
-| D | I-033–I-047 | 15 | 15 dòng D, 13 ảnh; Bùi Văn Thắng xác nhận ngày 2026-12-09 rằng D đã hoàn tất xác nhận |
+- 46/46 dòng khớp mã quy tắc, đối tượng và vị trí trong report tái tạo; đầy đủ **14/14 cờ OMS mức cao**. Có 36 ảnh bằng chứng. Bảng đối chiếu: `ket-qua/qa/current_issue_report_check.csv`.
+- Kết luận nguồn: **45 lỗi thật, 1 hợp lệ**. Tỷ lệ lỗi thật theo dòng đã xác nhận **45/46 ≈ 97,83%**; mẫu có chủ đích, có cờ cùng nguyên nhân, không đại diện ngẫu nhiên toàn lô và không đo recall CAB-B01.
+- I-046 đã rút vì cờ nhầm ảnh 31/ann=206 khi thiếu pose; không tái dùng mã đó. I-044 vẫn là lỗi thiếu pose cần bổ sung. Lịch sử: `ket-qua/qa/retired_I-046.json`.
+- I-039: ảnh 33/ann=219 sửa belt thành unknown, không bổ sung mặt nạ; cùng gốc I-047.
+- I-040: ảnh 38/ann=246 sửa seat từ S4 về S3, giữ mặt nạ dây #247/#248; không vẽ thêm dây.
+- I-032 là ca hợp lệ camera táp-lô và đầu ngửa, giữ nguyên nhãn. Các cặp cùng gốc khác: I-014/I-015, I-018/I-019, I-021/I-022. Không coi 46 dòng là 46 lỗi gốc độc lập.
+- E chuẩn hóa và đối chiếu dữ liệu; xác nhận hình ảnh thuộc người cung cấp B/C/D. D còn kiểm chéo riêng bảng Ô 4 của E sau lần chạy này.
 
-- E đã kiểm cấu trúc 11 cột, mã liên tục/không trùng, liên kết ảnh và khớp report; không nhận là đã trực tiếp kiểm ảnh thay B/C/D.
-- 47/47 dòng khớp phần, đối tượng, vị trí và mã quy tắc trong report tạm; **15/15 cờ OMS mức cao** có issue. Bằng chứng máy kiểm: `ket-qua/qa/issue_report_check.csv`.
-- 36 ảnh bằng chứng tại `ket-qua/issue/` có nội dung đúng blob Git của người cung cấp.
-- Nhãn hiện lưu theo nguồn là **46 `loi_that`, 1 `hop_le`**. Chưa chốt precision kiểm tay: kiểm chéo mới của C phát hiện các kết luận/hướng sửa OMS tại ảnh 31/33/38 cần D đối chiếu lại, trong đó I-046 phát sinh do thiếu pose. Không dùng 46/47 như tỷ lệ xác nhận cuối. Mẫu có chủ đích, nhiều cờ cùng nguyên nhân và không đo recall CAB-B01.
-- Cặp cùng nguyên nhân B: I-014/I-015, I-018/I-019, I-021/I-022. Các dòng hồ sơ đại diện còn nhóm nhiều file; không dùng 47 làm số lỗi gốc độc lập.
-- I-032 là ca hợp lệ: camera táp-lô, đầu ngửa làm thứ tự dọc mắt/mũi khác thông thường. Giữ nguyên nhãn theo xác nhận C.
+### 2.2. Kiểm mẫu ngoài cờ
 
-### 2.2. Mẫu ngoài cờ
-
-- **Đã đối chiếu bảng:** 10 dòng hồ sơ (8 `real`, 2 `synth`), loại các đối tượng/person/phiếu và ô ma trận bị cờ trong snapshot. Chọn seed 23 và bổ sung đối chứng `cab_2019.mp4` có ghi chú GPS tắt. Kết quả: 0/10 dòng có mâu thuẫn trong các trường phiếu/chia tập đã đối chiếu. Danh sách, khóa và giá trị nguồn: `ket-qua/qa/hoso_outside_sample.csv`.
-- **OMS đã kiểm tay theo xác nhận của Bùi Văn Thắng:** 10 ảnh không có bất kỳ cờ OMS trong snapshot, seed 23: **1, 4, 7, 13, 14, 22, 24, 32, 35, 40**. Ảnh có nhãn tại `ket-qua/qa/ngoai_co/`; bảng đã điền kết quả không phát hiện lỗi: `ket-qua/qa/oms_outside_review.csv`.
-- **DMS ngoài cờ:** B đã báo kết quả trong `report/team/2A202603161_PhamVanHung.md` tại commit `db74159`: đã xem `cab_1006` và phần ngoài sự kiện của `cab_1002`, không thấy lỗi lọt. Đây là phạm vi ngoài cờ của phần B; sau khi thêm C, `cab_1006` có cờ Bài 3 và `cab_1002` có thêm cờ 30–60. Chưa dùng tỷ lệ 0/720 frame B ghi như tỷ lệ ngoài cờ toàn nhóm. E đã lập `ket-qua/qa/dms_outside_scope_check.csv`: các khoảng không có cờ DMS nào trong snapshot là `cab_1006`: 0–19, 81–121, 189–219, 231–359; `cab_1002`: 0–29, 61–119, 270–359. Tổng 400 frame chỉ là phạm vi ứng viên sau loại cờ, chưa coi B đã xác nhận toàn bộ. Cần B chốt khoảng thực sự đã xem và bằng chứng phù hợp.
-- Chưa tính tỷ lệ lỗi lọt chung. 0/10 hồ sơ chỉ mô tả phần nhất quán CSV đã kiểm; không chứng minh nội dung ảnh/video/phiếu giấy đúng.
-- Sau merge phải kiểm lại mọi mẫu có còn ngoài cờ hay không, rồi bổ sung số mục thực sự đã xem và kết quả vào đây.
+- **OMS:** Bùi Văn Thắng xác nhận đã kiểm đủ 10 ảnh **1, 4, 7, 13, 14, 22, 24, 32, 35, 40**, không phát hiện lỗi. E kiểm lại cả 10 ảnh vẫn không có bất kỳ cờ OMS nào sau tích hợp D. Tỷ lệ ảnh phát hiện lỗi trong mẫu: **0/10**. Danh sách có người xác nhận: `ket-qua/qa/oms_outside_review.csv`; ảnh trong `ket-qua/qa/ngoai_co/`.
+- **Hồ sơ:** E đối chiếu 10 dòng ngoài cờ (8 real, 2 synth); không thấy mâu thuẫn trong các trường CSV đã kiểm: **0/10 dòng**. Bằng chứng trong `ket-qua/qa/hoso_outside_sample.csv`. Không xác minh được phiếu giấy hoặc nội dung video bằng phép kiểm này.
+- **DMS:** B báo đã xem cab_1006 và phần ngoài sự kiện của cab_1002, không thấy lỗi lọt. Vì có cờ C trong hai clip, chỉ ghi kết quả định tính theo B; không dùng 0/720 frame như tỷ lệ ngoài cờ chung. Bảng khoảng ứng viên đã loại cờ tại `ket-qua/qa/dms_outside_scope_check.csv` không được tính là kiểm tay mới.
+- Không gộp các mẫu khác đơn vị thành một tỷ lệ lỗi lọt chung; 0/10 ảnh không chứng minh không còn lỗi trong lô.
 
 ## 3. Rủi ro và giới hạn
 
-- Hồ sơ: đã xác nhận 13 issue đại diện bằng bảng nguồn; CSV không xác thực được bản phiếu giấy hoặc metadata ánh sáng/kịch bản có đúng nội dung video hay không.
-- DMS: nhãn EAR bất thường có thể do điểm mắt sai, không phải nhãn eye sai. I-017 yêu cầu chỉnh landmark do lóa theo B; I-018/I-019 yêu cầu chỉnh nhãn eye. Không sửa đồng loạt theo cùng mã cờ.
-- OMS: kiểm số liệu 264 bbox COCO XYWH, đổi sang XYXY bằng `(x, y, x+w, y+h)`. Cả 40 ảnh đúng kích thước 1280×800; chưa thấy bbox không hợp lệ/vượt biên. Kiểm hình học này không đánh giá box ôm sát hay bỏ sót đối tượng và không thay thế kiểm ảnh.
-- Theo grader lô luyện còn 5 cờ bị tính nhầm, tất cả thuộc OMS: `thieu_mat_na` ảnh 3/ann=19 và 13/ann=73; `ghe_tre_khong_tre` ảnh 1/ann=4 và 16/ann=88; `seat_theo_hong` ảnh 2/ann=13. Đây là các ca cần D xem khi tinh chỉnh, không tự sửa kết luận CAB-B01 dựa trên đáp án CAB-L01.
-- **Feedback kiểm chéo C → D tại commit `f77bbf2`:** D chưa có commit sửa sau `545a8ed`. E đã tái hiện lỗi `belt_khong_can_cu`: `not all(...)` cờ cả trường hợp một vai Visible, và không có pose cũng bị xem là vai không Visible. I-046 (ảnh 31/ann=206) cần phân biệt thiếu pose với thiếu căn cứ dây; không đổi belt chỉ vì chưa có dữ liệu điểm. C còn yêu cầu xem lại hướng sửa ở ảnh 33 và 38 (I-039/I-040; đối chiếu thêm I-047 cùng ảnh 33). D cần sửa checker, chốt lại từng kết luận liên quan rồi chạy lại report. Hồ sơ D xác nhận trước đó được giữ dấu nguồn, không thay thế giải quyết feedback mới. Chi tiết: `ket-qua/qa/feedback_D.md`.
-- Danh sách issue hiện phản ánh snapshot; nếu A/D đổi checker phải chạy lại kiểm độ phủ 100% OMS cao. Có đủ 47 dòng chưa đồng nghĩa hồ sơ nộp đã hoàn tất.
+- Hồ sơ: CSV chỉ kiểm tính nhất quán; không kiểm nội dung phiếu giấy hoặc độ đúng của ánh sáng/kịch bản trong video.
+- DMS: I-017 cần sửa landmark do lóa theo B, trong khi I-018/I-019 cần sửa nhãn eye; không sửa hàng loạt theo EAR.
+- OMS: 40 ảnh 1280×800, 264 bbox COCO XYWH đổi sang XYXY bằng `(x,y,x+w,y+h)` không phát hiện hình học không hợp lệ/vượt biên ở lần kiểm trước. Điều này không chứng minh box ôm sát, không thiếu đối tượng hoặc mask đúng pixel.
+- Lô luyện còn 5 cờ bị tính nhầm, chủ yếu các ứng viên ghế trẻ em/seat và thiếu mask; các quy tắc nâng cao cần người kiểm kết luận. Không dùng đáp án CAB-L01 để quyết định nhãn CAB-B01.
+- Code D đã sửa điều kiện có pose và không có vai nào Visible; báo thiếu pose không còn kéo theo cờ belt sai. D cập nhật hướng sửa theo ảnh cho toàn bộ 14 issue của mình.
 
-## 4. Quyết định lô
+## 4. Quyết định lô và điều kiện bàn giao
 
-**Đề xuất của E: Hold. Chờ A và nhóm duyệt quyết định cuối.**
+**Đề xuất: Hold (tạm giữ lô).** Người dùng thông báo các thành viên A/B/C/D đã đồng ý; chưa tự diễn giải thông báo đó thành một lựa chọn khác hoặc thành review chính thức trên GitHub. Chờ nhóm trưởng ghi nhận quyết định cuối.
 
-Căn cứ:
-
-1. I-001–I-005: dữ liệu mô phỏng có dấu hiệu định danh theo bài; I-006–I-010: thiếu/sai/không hợp lệ phiếu, gồm 5 clip thuộc phiếu C021 đã rút; I-011/I-012: synthetic ở test và rò rỉ P002 giữa train/test.
-2. I-014–I-031: lỗi sự kiện, nhãn và landmark cần xử lý; I-032 là ngoại lệ hợp lệ, giữ nguyên.
-3. I-033–I-047: các dòng OMS đã nhận xác nhận của D; feedback mới từ C về ảnh 31/33/38 đang chờ giải quyết. Chỉ chốt lỗi thật/hợp lệ và hướng sửa cuối sau khi D đối chiếu lại các dòng liên quan.
-
-Việc cần hoàn tất trước khi cân nhắc Release:
-
-- A phối hợp bên thu thập xử lý phiếu, định danh, chia tập và kế hoạch bổ sung độ phủ I-013; B/C/D xử lý nhãn theo issue. Trong bài nộp giữ nguyên dữ liệu lab, ghi hành động khắc phục thay vì sửa dữ liệu gốc.
-- A tích hợp code, chạy tests và report chính thức; E đối chiếu lại mọi số liệu và coverage.
-- Đã hoàn tất 10 ảnh OMS ngoài cờ, không phát hiện lỗi; B chốt lại phạm vi mẫu DMS đã báo theo cờ chung A–D; D xử lý feedback kiểm chéo. Ghi rủi ro còn lại và tiêu chí chấp nhận.
-- Nhóm trưởng duyệt Ô 4, D kiểm chéo phần E; không ghi đã duyệt trước khi có xác nhận.
+- I-001–I-005: dấu hiệu định danh; I-006–I-010: thiếu/sai/không hợp lệ phiếu (gồm C021 đã rút); I-011/I-012: synthetic ở test và rò rỉ P002; I-013: thiếu độ phủ.
+- I-014–I-031 và các issue OMS còn hiệu lực cần sửa nhãn đúng nguyên nhân; I-032 hợp lệ giữ nguyên, I-046 đã rút.
+- Trong bài nộp giữ nguyên dữ liệu lab; ghi hành động khắc phục thay vì sửa dữ liệu gốc.
+- D kiểm chéo từng số trong Ô 4 với report 71 cờ sau tích hợp; A tích hợp nhánh E vào main và chạy lại tại commit cuối. Nếu code/đầu vào thay đổi phải đối chiếu lại 46 issue, 14/14 OMS cao và mẫu ngoài cờ trước nộp.
