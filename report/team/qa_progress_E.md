@@ -35,4 +35,4 @@ Hướng dẫn dự án `HUONG_DAN_THANH_VIEN.md` yêu cầu: “Tuyệt đối 
 
 - Code checker của A–D chưa merge trên main; `ket-qua/qa/` chỉ chứa số liệu tạm có nguồn commit.
 - Chưa chốt số liệu nộp, chưa chốt quyết định lô thay nhóm, chưa nộp LMS.
-- Bàn giao phần E qua nhánh `codex/e-qa-report`; nhóm trưởng review và tích hợp vào main khi phù hợp.
+- Bàn giao phần E qua nhánh `feat/e-qa-report`; nhóm trưởng review và tích hợp vào main khi phù hợp.
