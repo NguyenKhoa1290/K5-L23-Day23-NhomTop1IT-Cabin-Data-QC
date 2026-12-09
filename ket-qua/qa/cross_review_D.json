@@ -1,0 +1,19 @@
+{
+  "status": "da_kiem_cheo_va_xac_nhan_hoan_tat",
+  "reviewer": "Trịnh Xuân Toàn (2A202603121)",
+  "reviewed_member": "Bùi Văn Thắng (2A202603150)",
+  "source": "Bùi Văn Thắng thông báo trong chat: D đã kiểm chéo và xác nhận đã xong.",
+  "reviewed_code_commit": "53af719",
+  "report_sha256": "baefa1c7137f20cbcc37e5a67da885f14081d3b1ad809d65b1296622b23efe5d",
+  "counts": {
+    "flags": 71,
+    "hoso": 29,
+    "dms": 19,
+    "oms": 23,
+    "oms_high": 14,
+    "active_issues": 46,
+    "oms_outside_reviewed": 10,
+    "oms_outside_errors": 0
+  },
+  "github_review_claimed": false
+}

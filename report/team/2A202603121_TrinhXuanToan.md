@@ -25,3 +25,9 @@
 - **Cờ cùng mã quy tắc nhưng cách sửa khác nhau hoàn toàn khi mở ảnh:** Cùng bị báo `thieu_mat_na`, nhưng ở `oms_0038` (`ann=246`, `I-008`) dây `#247 diagonal S3` đã có sẵn — nguyên nhân gốc là đầu nghiêng sang `S4` làm gán nhầm `seat=S4` (phải sửa `seat` về `S3`); còn ở `oms_0033` (`ann=219`, `I-007`) ngực bị che kín nên không thể gắn `belt=fastened` (phải sửa `belt` về `unknown`, cùng gốc với `I-014`).
 - **Tầm quan trọng của kiểm điều kiện biên khi thiếu dữ liệu:** Trên `oms_0031` (`ann=206`), ảnh có rõ dây `#207`/`#208` ở `S3` nhưng thiếu pose (`points == {}`). Việc dùng `all(...)` mà không kiểm `if points:` đã gây cờ nhầm `belt_khong_can_cu`.
 - **Một lỗi OMS có thể bị script bỏ lọt:** Box hoặc pose thiếu hẳn, box ôm lỏng không vi phạm quy tắc hình học, hoặc trạng thái trẻ/ghế trẻ em ở các ảnh ngoài cờ cần mở ảnh trực tiếp để kiểm chứng.
+
+## Số liệu bàn giao chung sau tích hợp
+
+Bản tích hợp A–D trên nhánh `feat/e-qa-report` tại `53af719` có **71 cờ: 29 hồ sơ, 19 DMS, 23 OMS, trong đó 14 OMS mức cao**. Danh sách có **46 issue hiệu lực**, khớp 46/46 và phủ 14/14 OMS cao; I-046 đã rút, không đánh lại các mã còn lại. Lô luyện bắt buộc P=92,86%, R=100%; 8/8 tests sẵn có PASS. Đây là số liệu chung do E tái tạo và tổng hợp; các chỉ số riêng của từng nhánh nêu ở trên là lịch sử phát triển, không phải report nộp cuối.
+
+Bùi Văn Thắng đã kiểm 10 ảnh OMS ngoài cờ, không phát hiện lỗi; D đã kiểm chéo Ô 4 của E và xác nhận hoàn tất theo thông báo của Bùi Văn Thắng. Nguồn ghi nhận: `ket-qua/qa/cross_review_D.json`. Bàn giao nhóm trưởng tích hợp và nộp hồ sơ; mỗi thành viên tự nộp Ô 5 và URL fork trên LMS.

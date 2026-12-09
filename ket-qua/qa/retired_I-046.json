@@ -1,0 +1,7 @@
+{
+  "ma_issue": "I-046",
+  "status": "da_rut_co_nham",
+  "reason": "Ảnh 31 ann=206 thiếu pose, không suy ra thiếu căn cứ belt; cờ đã hết sau sửa D.",
+  "source_commit": "7ff2b56c0c687492be8e9830055aba0452fae8ac",
+  "reuse_id": false
+}

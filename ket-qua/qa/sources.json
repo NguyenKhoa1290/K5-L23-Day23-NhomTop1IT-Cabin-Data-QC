@@ -1,0 +1,33 @@
+{
+  "status": "provisional_unmerged_snapshots",
+  "commits": {
+    "A": "16ccbcb07641aadc00d53d871dd62da0a96b6360",
+    "B": "a188f69b1e7f10f53364d2866d0f15148b409f40",
+    "C": "3d440bb1ebb6209e602cb0646fc9ad9f0c192b37",
+    "D": "7ff2b56c0c687492be8e9830055aba0452fae8ac"
+  },
+  "lots": [
+    "luyen/CAB-L01",
+    "lo/CAB-B01"
+  ],
+  "issue_provenance": {
+    "A": "Existing main issue list; I-001..I-013 retained.",
+    "B": "User-supplied issue_B_dms.csv; I-014..I-025 retained.",
+    "C": "Official user-provided issue_rows_C_gui_E.csv (C-001..C-007), archived in ignored local/; global IDs I-026..I-032 retained.",
+    "D": "Updated D source at 7ff2b56c0c687492be8e9830055aba0452fae8ac; 14 confirmed OMS issues; I-046 retired without renumbering other global IDs."
+  },
+  "source_C_csv": {
+    "filename": "issue_rows_C_gui_E.csv",
+    "sha256": "9e799a0e2606ff9a94ab9a77c4f437ed0dc8d502adf42b16fe18e7e1635ed21b",
+    "local_archive": "local/issue_rows_C_gui_E.csv",
+    "rows": 7,
+    "received_date": "2026-12-09"
+  },
+  "progress_refs": {
+    "A": "e2e95cc2b0d04ce0b0ea57b0588cd31cbfb2fb62",
+    "B": "db74159120a852402fb7e82c7364e35ba942a8f0",
+    "C": "f77bbf2af49fb336372223667ac8d6e3b79efb7c",
+    "D": "7ff2b56c0c687492be8e9830055aba0452fae8ac"
+  },
+  "prompt_document_commit": "f77bbf2af49fb336372223667ac8d6e3b79efb7c"
+}

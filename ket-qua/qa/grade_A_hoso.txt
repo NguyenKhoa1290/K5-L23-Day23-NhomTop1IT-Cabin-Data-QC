@@ -1,0 +1,19 @@
+Cờ: 19 | trúng riêng biệt: 11 | trùng: 8 | cờ nhầm: 0
+Bắt buộc: precision 100.0%, recall 100.0% (11/11)
+Điểm script bắt buộc: 40/40
+Điểm cộng: precision 0.0%, recall 0.0% (0/0)
+
+Recall theo loại lỗi:
+  bat_buoc hoso gps: 1/1
+  bat_buoc hoso o_thieu: 3/3
+  bat_buoc hoso phieu_da_rut: 1/1
+  bat_buoc hoso phieu_thieu_muc: 1/1
+  bat_buoc hoso ro_ri_nguoi: 1/1
+  bat_buoc hoso synth_trong_test: 2/2
+  bat_buoc hoso ten_that: 1/1
+  bat_buoc hoso thieu_phieu: 1/1
+
+Lỗi bỏ lọt:
+
+Ca hợp lệ bị cờ nhầm:
+Cờ không khớp đáp án nào: 0
